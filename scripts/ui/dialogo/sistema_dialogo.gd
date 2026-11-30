@@ -59,15 +59,30 @@ func _process(_delta: float) -> void:
 			item_dialogo_atual += 1
 			proximo_item = true
 
-
-func _funcao_resource(item: FuncaoDialogo) -> void:
-	var caminho_mais_encima: String = "../"
-	var caminho: NodePath = NodePath(caminho_mais_encima + String(item.caminho_node_com_funcao))
+func _obter_node_alvo(dados: FuncaoDialogo) -> Node:
+	if dados.nome_autoload != "":
+		var autoload: Node = get_tree().root.get_node_or_null(dados.nome_autoload)
+		if printar_caminho_node_funcao:
+			print("Usando Autoload: /root/", dados.nome_autoload)
+		return autoload
 	
-	var node_com_funcao: Node = get_node(caminho)
+	var caminho_mais_encima: String = "../"
+	var caminho: NodePath = NodePath(caminho_mais_encima + String(dados.caminho_node_com_funcao))
 	
 	if printar_caminho_node_funcao:
 		print("Caminho do node com a função: ", caminho)
+	
+	return get_node_or_null(caminho)
+
+
+func _funcao_resource(item: FuncaoDialogo) -> void:
+	var node_com_funcao: Node = _obter_node_alvo(item)
+	
+	if node_com_funcao == null:
+		printerr("Node ou Autoload não encontrado no FuncaoDialogo!")
+		item_dialogo_atual += 1
+		proximo_item = true
+		return
 	
 	if node_com_funcao.has_method(item.nome_funcao):
 		if item.parametros_funcao.size() == 0:
@@ -79,20 +94,17 @@ func _funcao_resource(item: FuncaoDialogo) -> void:
 		var nome_sinal: String = item.esperar_sinal_para_continuar
 		
 		if node_com_funcao.has_signal(nome_sinal):
-			# Isso aqui é só porque funções lambda
-			# não conseguem editar valores de fora
-			# a não ser que seja um dicionário.
 			var estado_sinal = {"feito": false}
 			var func_efeitoar: Callable = func(_args): estado_sinal.feito = true
 			
 			node_com_funcao.connect(nome_sinal, func_efeitoar, CONNECT_ONE_SHOT)
 			
 			while not estado_sinal.feito:
-				# feito? -> não -> espera 1 frame -> feito? -> não -> ...
 				await get_tree().process_frame
 	
 	item_dialogo_atual += 1
 	proximo_item = true
+
 
 
 func _escolha_resource(item: EscolhaDialogo) -> void:
@@ -116,16 +128,11 @@ func _escolha_resource(item: EscolhaDialogo) -> void:
 		var funcao_resource: FuncaoDialogo = item.chamada_funcoes_escolha[elemento]
 		
 		if funcao_resource:
-			var caminho_mais_encima: String = "../"
-			var caminho: NodePath = NodePath(caminho_mais_encima + String(funcao_resource.caminho_node_com_funcao))
+			var node_com_funcao: Node = _obter_node_alvo(funcao_resource)
 			
-			var node_com_funcao: Node = get_node(caminho)
-			
-			if printar_caminho_node_funcao:
-				print("Caminho do node com a função da escolha: ", caminho)
-			
-			var callable: Callable = Callable(node_com_funcao, funcao_resource.nome_funcao).bindv(funcao_resource.parametros_funcao)
-			botao_dialogo_variavel.connect("pressed", callable, CONNECT_ONE_SHOT)
+			if node_com_funcao != null:
+				var callable: Callable = Callable(node_com_funcao, funcao_resource.nome_funcao).bindv(funcao_resource.parametros_funcao)
+				botao_dialogo_variavel.connect("pressed", callable, CONNECT_ONE_SHOT)
 			
 			if funcao_resource.esconder_caixa_dialogo:
 				botao_dialogo_variavel.connect("pressed", hide, CONNECT_ONE_SHOT)
@@ -136,13 +143,6 @@ func _escolha_resource(item: EscolhaDialogo) -> void:
 					node_com_funcao,
 					funcao_resource.esperar_sinal_para_continuar
 				),
-				CONNECT_ONE_SHOT
-			)
-		
-		else:
-			botao_dialogo_variavel.connect(
-				"pressed",
-				_botao_escolha_pressionado.bind(null, ""),
 				CONNECT_ONE_SHOT
 			)
 		

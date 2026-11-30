@@ -3,13 +3,17 @@ extends Control
 
 const SLOT_INVENTARIO_PRELOAD: PackedScene = preload("res://cenas/ui/inventario/slot_inventario.tscn")
 
+const PITCH_MAXIMO: float = 1.2
+const PITCH_MINIMO: float = 1.0
+const SONS: Array[AudioStream] = [preload("res://assets/sonoro/sfx/puzzle/lupa_trocando_direcao.wav"), preload("res://assets/sonoro/sfx/adquiriu_item.wav")]
+
 @export var debug: bool = false
 
 @export var cor_slot_selecionado: Color = Color(0, 0, 0, 0.3)
 @export var cor_slot_desselecionado: Color = Color(0, 0, 0, 0.1)
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-#@onready var recipiente_slots: VBoxContainer = $CenterContainer/VBoxContainer
+@onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 var velocidade_aparecimento: float = 5.0
 var velocidade_desaparecimento: float = 1.0
@@ -33,6 +37,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	self.visible = visivel
 	_fade_in_out(delta)
+	
+	self.inventario = GerenciadorInventario.inventario
 
 func _fade_in_out(delta: float) -> void:
 	if aparecendo:
@@ -49,6 +55,10 @@ func _fade_in_out(delta: float) -> void:
 func _selecionar_slot(index_slot: int) -> void:
 	if !(index_slot >= 0 and index_slot < slots.size()):
 		return
+	
+	# Verifica se o slot realmente mudou antes de tocar o som
+	var mudou_slot: bool = (index_slot != index_slot_selecionado)
+	
 	var slot_antigo_selecionado: Panel = slots[index_slot_selecionado]
 	var slot_selecionado: Panel = slots[index_slot]
 	
@@ -56,6 +66,10 @@ func _selecionar_slot(index_slot: int) -> void:
 	_setar_cor_slot(slot_selecionado, cor_slot_selecionado)
 	
 	index_slot_selecionado = index_slot
+	
+	if mudou_slot:
+		tocar_troca_selecao()
+
 
 func _setar_cor_slot(slot: Panel, cor: Color) -> void:
 	var style = slot.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
@@ -87,7 +101,6 @@ func _criar_slots() -> void:
 		var slot: SlotInventario = SLOT_INVENTARIO_PRELOAD.instantiate()
 		_setar_cor_slot(slot, cor_slot_desselecionado)
 		
-		#recipiente_slots.add_child(slot)
 		$VBoxContainer.add_child(slot)
 		slots.append(slot)
 
@@ -96,3 +109,44 @@ func _preencher_slots() -> void:
 	
 	for i in inventario.itens.size():
 		slots[i].definir_textura(inventario.itens[i])
+
+func atualizar_ui() -> void:
+	inventario = GerenciadorInventario.inventario
+	_preencher_slots()
+
+func tocar_troca_selecao() -> void:
+	# Não interrompe o som de item adquirido se ele ainda estiver tocando
+	if audio_player.playing and audio_player.stream == SONS[1]:
+		return
+		
+	audio_player.stream = SONS[0]
+	audio_player.volume_db = -10.0
+	_tocar_sfx()
+
+
+func tocar_mudanca_inventario() -> void:
+	audio_player.stream = SONS[1]
+	audio_player.volume_db = 0.0
+	
+	var musica: AudioStreamPlayer2D = get_tree().current_scene.get_node_or_null("musica_ambiente")
+	var estava_tocando: bool = false
+	
+	if musica != null and musica.playing:
+		musica.stream_paused = true
+		estava_tocando = true
+	
+	_tocar_sfx()
+	
+	await audio_player.finished
+	
+	if musica != null and estava_tocando:
+		musica.stream_paused = false
+
+
+func _tocar_sfx() -> void:
+	audio_player.pitch_scale = _pitch_som()
+	audio_player.play()
+
+func _pitch_som() -> float:
+	var valor = randf_range(PITCH_MINIMO, PITCH_MAXIMO)
+	return snappedf(valor, 0.1)

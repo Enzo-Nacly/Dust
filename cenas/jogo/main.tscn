@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://j23ojn6bq4ch" path="res://cenas/objetos/Planeta1/Cidade Quinoyd/CasaQuinoyd_1.tscn" id="15_qabof"]
 [ext_resource type="Texture2D" uid="uid://bqoc51lt4q3e" path="res://assets/sprites/Planeta1/Arvores/arvoresnafrente1.png" id="16_0ys5k"]
 [ext_resource type="Texture2D" uid="uid://bdppo2ps2rsxi" path="res://assets/sprites/Planeta1/Arvores/arvoresnafrente3.png" id="16_5bydj"]
-[ext_resource type="Texture2D" uid="uid://8664nr8mejyn" path="res://assets/sprites/animacoes/fishiShip3d-QuebrandoSheet.png" id="16_xnaut"]
 [ext_resource type="Texture2D" uid="uid://c5y0f0yj0je6f" path="res://assets/sprites/Planeta1/Arvores/arvoresnafrente2.png" id="16_ysqms"]
 [ext_resource type="Texture2D" uid="uid://b47b0ynbsk175" path="res://assets/sprites/Planeta1/Arvores/arvoresnafrente4.png" id="17_x1j5q"]
 [ext_resource type="Texture2D" uid="uid://benli3tdqbp4h" path="res://assets/sprites/Planeta1/Cidade Quinoyd/Casas/casa_quinoyd_generica.png" id="20_x1j5q"]
@@ -101,23 +100,37 @@ imagem_falante = ExtResource("11_qabof")
 texto = "cara, eu sou o quinoyd antigo"
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
-[sub_resource type="Resource" id="Resource_ysqms"]
+[sub_resource type="Resource" id="Resource_a0ts5"]
 script = ExtResource("12_e1ykf")
-imagem_falante = ExtResource("13_acw65")
-texto = "eu sei que vai dar tudo [wave amp=50.0 freq=5.0 connected=1][rainbow freq=1.0 sat=0.8 val=0.8]certo![/rainbow][/wave]
-"
+imagem_falante = ExtResource("11_qabof")
+texto = "Aqui tome a [wave amp=50.0 freq=5.0 connected=1][rainbow freq=1.0 sat=0.8 val=0.8]semente tubérculo.[/rainbow][/wave]"
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
-[sub_resource type="Resource" id="Resource_5bydj"]
+[sub_resource type="Resource" id="Resource_asx2g"]
 script = ExtResource("8_l7l8e")
-caminho_node_com_funcao = NodePath("../quinoyd_antigo/AnimationPlayer")
-nome_funcao = "play"
-parametros_funcao = ["wow"]
-esconder_caixa_dialogo = true
+nome_autoload = "GerenciadorInventario"
+nome_funcao = "adicionar_item"
+parametros_funcao = ["res://resources/semente_arvore_tuberculo.tres"]
 metadata/_custom_type_script = "uid://uaam2kd3rb80"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fu62x"]
 radius = 277.15
+
+[sub_resource type="Resource" id="Resource_d58d7"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("13_acw65")
+texto = "Me de esta semente, ser estranho"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_1tpdm"]
+script = ExtResource("8_l7l8e")
+nome_autoload = "GerenciadorInventario"
+nome_funcao = "retirar_item"
+parametros_funcao = ["res://resources/semente_arvore_tuberculo.tres", false]
+metadata/_custom_type_script = "uid://uaam2kd3rb80"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4ptcv"]
+radius = 21.023796
 
 [node name="main" type="Node2D" unique_id=522489995]
 
@@ -162,10 +175,10 @@ occluder = SubResource("OccluderPolygon2D_pi0el")
 
 [node name="caverna" parent="." unique_id=1780107482 instance=ExtResource("2_x1j5q")]
 position = Vector2(-852, 1081)
-rotation = 3.9409535
+rotation = -2.3422318
 
 [node name="Player" parent="." unique_id=440483443 instance=ExtResource("2_h2r2o")]
-position = Vector2(-640, 1209)
+position = Vector2(-579, -480)
 
 [node name="quinoyd_antigo" type="Sprite2D" parent="." unique_id=1290611076]
 position = Vector2(-635, -397)
@@ -178,7 +191,7 @@ libraries/ = SubResource("AnimationLibrary_5f6nu")
 [node name="area_dialogo" parent="." unique_id=1334098430 instance=ExtResource("6_pitpt")]
 position = Vector2(977, 560.99994)
 scale = Vector2(0.99999994, 0.99999994)
-dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_ocy8p"), SubResource("Resource_ysqms"), SubResource("Resource_5bydj")])
+dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_ocy8p"), SubResource("Resource_a0ts5"), SubResource("Resource_asx2g")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="area_dialogo" unique_id=85451978]
 position = Vector2(-1610.9998, -956.99994)
@@ -186,6 +199,22 @@ rotation = 2.4836035
 scale = Vector2(0.07086741, 0.07704576)
 shape = SubResource("CircleShape2D_fu62x")
 debug_color = Color(0.7791123, 0.42960393, 0.24263477, 0.41960785)
+
+[node name="quinoyd_antigo2" type="Sprite2D" parent="." unique_id=1738981938]
+position = Vector2(-437.84543, -519.8454)
+rotation = -0.76009536
+texture = ExtResource("5_h2r2o")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="quinoyd_antigo2" unique_id=457360064]
+libraries/ = SubResource("AnimationLibrary_5f6nu")
+
+[node name="area_dialogo2" parent="." unique_id=843434367 instance=ExtResource("6_pitpt")]
+dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_d58d7"), SubResource("Resource_1tpdm")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_dialogo2" unique_id=729318403]
+position = Vector2(-439, -520)
+shape = SubResource("CircleShape2D_4ptcv")
+debug_color = Color(0.90165967, 0.31050876, 0, 0.41960785)
 
 [node name="Casa1" parent="." unique_id=2038346081 instance=ExtResource("15_qabof")]
 position = Vector2(928, -111)
@@ -223,13 +252,6 @@ texture = ExtResource("15_acw65")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Asteroid" unique_id=1932902933]
 polygon = PackedVector2Array(-951, 73, -875, 228, -933, 725, -1232, 676, -1238, 659, -1261, 664, -1397, 601, -1315, 354, -1267, 347, -1234, 227, -1249, 195, -1029, 40)
-
-[node name="nave" type="Sprite2D" parent="." unique_id=687764021]
-position = Vector2(-971.0001, 41.000015)
-rotation = -0.12915435
-scale = Vector2(3.8341794, 3.8341794)
-texture = ExtResource("16_xnaut")
-hframes = 240
 
 [node name="coisas_na_frente" type="Node2D" parent="." unique_id=1891143024]
 z_index = 4096
@@ -555,5 +577,6 @@ handle_input_locally = false
 render_target_update_mode = 4
 
 [node name="local_brotar" parent="." unique_id=851365371 instance=ExtResource("24_bpkxn")]
-position = Vector2(-642, 1166)
-rotation = -2.4520695
+position = Vector2(-693.99994, -322.99997)
+rotation = -0.7550458
+debug = true
