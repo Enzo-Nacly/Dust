@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c5a31mfdo1ppc"]
 
+[ext_resource type="AudioStream" uid="uid://dv0y5jqon8wga" path="res://assets/sonoro/musica/planeta_roxo/ambiente.wav" id="1_qfvoi"]
+[ext_resource type="Script" uid="uid://b77e64cx0tirm" path="res://scripts/musica_ambiente.gd" id="2_bpkxn"]
 [ext_resource type="PackedScene" uid="uid://ux0228ttqf7j" path="res://cenas/entidades/player.tscn" id="2_h2r2o"]
 [ext_resource type="PackedScene" uid="uid://dhqkejaqlrrec" path="res://cenas/objetos/Planeta1/Caverna.tscn" id="2_x1j5q"]
 [ext_resource type="PackedScene" uid="uid://ckratrq8jvnm8" path="res://cenas/planetas/planeta_roxo.tscn" id="3_pitpt"]
@@ -21,9 +23,13 @@
 [ext_resource type="Texture2D" uid="uid://benli3tdqbp4h" path="res://assets/sprites/Planeta1/Cidade Quinoyd/Casas/casa_quinoyd_generica.png" id="20_x1j5q"]
 [ext_resource type="Texture2D" uid="uid://udn1v25vklho" path="res://assets/sprites/texturas/2d_lights_and_shadows_neutral_point_light.webp" id="21_cdns1"]
 [ext_resource type="PackedScene" uid="uid://cxa7nhc84kxt" path="res://cenas/entidades/quinoyd.tscn" id="21_xnaut"]
+<<<<<<< HEAD
 [ext_resource type="PackedScene" uid="uid://brkdrvknhipp0" path="res://assets/3D/CasaGrande.gltf" id="22_xnaut"]
 [ext_resource type="PackedScene" uid="uid://imoc6uupegq6" path="res://assets/3D/Casamedia.gltf" id="23_bpkxn"]
 [ext_resource type="PackedScene" uid="uid://dpv2crtxxge4f" path="res://cenas/ui/ponteiro_mouse.tscn" id="23_qfvoi"]
+=======
+[ext_resource type="PackedScene" uid="uid://dwngqkh4a40if" path="res://cenas/objetos/local_brotar.tscn" id="24_bpkxn"]
+>>>>>>> feature/puzzle
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_pi0el"]
 polygon = PackedVector2Array(-901, 833, -887, 863, -868, 895, -847, 930, -817, 976, -799, 998, -776, 1029, -755, 1054, -731, 1080, -715, 1098, -692, 1075, -892, 822)
@@ -118,6 +124,12 @@ radius = 277.15
 
 [node name="main" type="Node2D" unique_id=522489995]
 
+[node name="musica_ambiente" type="AudioStreamPlayer2D" parent="." unique_id=1750106189]
+stream = ExtResource("1_qfvoi")
+volume_db = -5.0
+bus = &"Musica"
+script = ExtResource("2_bpkxn")
+
 [node name="UI_dialogo" type="CanvasLayer" parent="." unique_id=687282447 groups=["ui"]]
 
 [node name="ceu" type="ColorRect" parent="." unique_id=583502706]
@@ -156,7 +168,7 @@ position = Vector2(-852, 1081)
 rotation = 3.9409535
 
 [node name="Player" parent="." unique_id=440483443 instance=ExtResource("2_h2r2o")]
-position = Vector2(-877, -132)
+position = Vector2(-640, 1209)
 
 [node name="quinoyd_antigo" type="Sprite2D" parent="." unique_id=1290611076]
 position = Vector2(-635, -397)
@@ -503,6 +515,7 @@ texture = ExtResource("20_x1j5q")
 [node name="quinoyd_novo" parent="." unique_id=1744073481 instance=ExtResource("21_xnaut")]
 position = Vector2(-841, -187)
 
+<<<<<<< HEAD
 [node name="SubViewportContainer2" type="SubViewportContainer" parent="." unique_id=846365619]
 offset_left = 848.00006
 offset_top = -252.00003
@@ -544,3 +557,8 @@ offset_bottom = 40.0
 transparent_bg = true
 handle_input_locally = false
 render_target_update_mode = 4
+=======
+[node name="local_brotar" parent="." unique_id=851365371 instance=ExtResource("24_bpkxn")]
+position = Vector2(-642, 1166)
+rotation = -2.4520695
+>>>>>>> feature/puzzle
