@@ -5,7 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://eapo0u5is86q" path="res://cenas/interecao/area_interacao.tscn" id="3_pfmik"]
 [ext_resource type="Texture2D" uid="uid://c7u48of8tgmrn" path="res://assets/sprites/animacoes/tableta_tela_sheet.png" id="4_c1ggw"]
 [ext_resource type="Script" uid="uid://b8l6tqqk2eba" path="res://scripts/tableta/tableta_tela.gd" id="5_retls"]
+[ext_resource type="AudioStream" uid="uid://dfhoc8mpgsbc0" path="res://assets/sonoro/sfx/selecao_tableta.wav" id="6_8s5aw"]
 [ext_resource type="PackedScene" uid="uid://ducm57nikiwij" path="res://cenas/componentes/gravity_rotation_component_objects.tscn" id="6_pkdnk"]
+[ext_resource type="AudioStream" uid="uid://cric7ywt8cy1y" path="res://assets/sonoro/sfx/erro_tableta.wav" id="7_imx42"]
 
 [sub_resource type="Animation" id="Animation_m0uej"]
 length = 0.001
@@ -204,6 +206,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("4_c1ggw")
 hframes = 15
 script = ExtResource("5_retls")
+audios = Array[AudioStream]([ExtResource("6_8s5aw"), ExtResource("7_imx42")])
 
 [node name="Botao1" type="Button" parent="InteractionArea/CanvasLayer/tableta_tela_sprite" unique_id=729511424]
 offset_left = -41.33333
@@ -244,3 +247,6 @@ flat = true
 libraries/ = SubResource("AnimationLibrary_67sxt")
 
 [node name="GravityRotationComponentObjects" parent="." unique_id=374240960 instance=ExtResource("6_pkdnk")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=635056576]
+bus = &"SFX"

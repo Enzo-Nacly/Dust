@@ -553,6 +553,7 @@ offset_bottom = 40.0
 transparent_bg = true
 handle_input_locally = false
 render_target_update_mode = 4
+
 [node name="local_brotar" parent="." unique_id=851365371 instance=ExtResource("24_bpkxn")]
 position = Vector2(-642, 1166)
 rotation = -2.4520695

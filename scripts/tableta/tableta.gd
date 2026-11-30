@@ -1,15 +1,19 @@
 extends Node2D
 
+@export var debug: bool = false
+
 @onready var interaction_area: AreaInteracao = $InteractionArea
 @onready var tableta_animation_player: AnimationPlayer = $tableta_animation_player
 @onready var tela_animation_player: AnimationPlayer = $tela_animation_player
 @onready var tela_sprite: Sprite2D = $InteractionArea/CanvasLayer/tableta_tela_sprite
 
 var player_perto: bool = false
+var interagivel: bool = true
 
 
 func _ready() -> void:
 	interaction_area.interact = Callable(self, "InteracaoTablet1")
+	#tela_sprite.acertou_senha.connect(_on_acertou_senha)
 
 	interaction_area.body_entered.connect(_on_body_entered)
 	interaction_area.body_exited.connect(_on_body_exited)
@@ -39,7 +43,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 	player_perto = true
 
-	print("Player entrou")
+	if debug: print("Player entrou")
 
 
 
@@ -51,7 +55,7 @@ func _on_body_exited(body: Node2D) -> void:
 		return
 	
 	player_perto = false
-	print("Player saiu")
+	if debug: print("Player saiu")
 	
 	# Esconde a tela imediatamente
 	tela_sprite.visible = false
@@ -63,8 +67,8 @@ func _on_body_exited(body: Node2D) -> void:
 func InteracaoTablet1() -> void:
 	if !player_perto:
 		return
-
-
+	if not interagivel: return
+	
 	if !tela_sprite.visible:
 		tela_sprite.visible = true
 		Game_Manager.on_dialog.emit()
@@ -74,3 +78,6 @@ func InteracaoTablet1() -> void:
 	else:
 		tela_sprite.visible = false
 		Game_Manager.out_dialog.emit()
+
+#func _on_acertou_senha() -> void:
+	#interagivel = false
