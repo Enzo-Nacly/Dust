@@ -2,7 +2,7 @@ extends Node
 
 const TEMPO_TOTAL_ESPERA: float = 1.0
 const TEMPO_EXIBICAO_MUDANCA: float = 2.0
-const DEBUG: bool = true
+const DEBUG: bool = false
 
 var index_slot_selecionado: int = 0
 var tempo_espera: float = TEMPO_TOTAL_ESPERA

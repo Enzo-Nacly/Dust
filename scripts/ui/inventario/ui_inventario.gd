@@ -4,7 +4,7 @@ extends Control
 const SLOT_INVENTARIO_PRELOAD: PackedScene = preload("res://cenas/ui/inventario/slot_inventario.tscn")
 
 const PITCH_MAXIMO: float = 1.2
-const PITCH_MINIMO: float = 1.0
+const PITCH_MINIMO: float = 1.2
 const SONS: Array[AudioStream] = [preload("res://assets/sonoro/sfx/puzzle/lupa_trocando_direcao.wav"), preload("res://assets/sonoro/sfx/adquiriu_item.wav")]
 
 @export var debug: bool = false
