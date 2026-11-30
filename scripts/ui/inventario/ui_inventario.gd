@@ -20,9 +20,9 @@ var visivel: bool = false
 var aparecendo: bool = false
 var desaparecendo: bool = true
 
-var inventario: Inventario
+var inventario: Inventario = null
 var slots: Array[SlotInventario]
-var index_antigo_slot_selecionado: int = 0
+var index_slot_selecionado: int = 0
 
 func _ready() -> void:
 	self.visible = visivel
@@ -49,13 +49,13 @@ func _fade_in_out(delta: float) -> void:
 func _selecionar_slot(index_slot: int) -> void:
 	if !(index_slot >= 0 and index_slot < slots.size()):
 		return
-	var slot_antigo_selecionado: Panel = slots[index_antigo_slot_selecionado]
+	var slot_antigo_selecionado: Panel = slots[index_slot_selecionado]
 	var slot_selecionado: Panel = slots[index_slot]
 	
 	_setar_cor_slot(slot_antigo_selecionado, cor_slot_desselecionado)
 	_setar_cor_slot(slot_selecionado, cor_slot_selecionado)
 	
-	index_antigo_slot_selecionado = index_slot
+	index_slot_selecionado = index_slot
 
 func _setar_cor_slot(slot: Panel, cor: Color) -> void:
 	var style = slot.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
@@ -73,7 +73,7 @@ func _setar() -> void:
 	_preencher_slots()
 	
 	if not slots.is_empty():
-		index_antigo_slot_selecionado = 0
+		index_slot_selecionado = 0
 		_selecionar_slot(0)
 
 func _criar_slots() -> void:
@@ -85,6 +85,7 @@ func _criar_slots() -> void:
 	
 	for i in inventario.itens.size():
 		var slot: SlotInventario = SLOT_INVENTARIO_PRELOAD.instantiate()
+		_setar_cor_slot(slot, cor_slot_desselecionado)
 		
 		#recipiente_slots.add_child(slot)
 		$VBoxContainer.add_child(slot)

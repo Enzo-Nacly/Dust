@@ -1,5 +1,9 @@
 extends Node2D
 
+const CAMINHO_SEMENTE_TUBERCULO: String = "res://resources/semente_arvore_tuberculo.tres"
+
+@export var debug: bool = true
+
 @onready var interaction_area: AreaInteracao = $InteractionArea
 
 func _ready() -> void:
@@ -15,4 +19,9 @@ func _on_body_exited(body: Node2D) -> void:
 	pass
 
 func intracao_broto() -> void:
-	pass
+	if debug:
+		print("interagiu com broto")
+	
+	if not GerenciadorInventario.item_correto(CAMINHO_SEMENTE_TUBERCULO): return
+	
+	
