@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://8v0ysc0nu3kn"]
+
+[ext_resource type="Script" uid="uid://ds5h55yi2xik" path="res://scripts/planta_tuberculo.gd" id="1_v7udq"]
+[ext_resource type="Texture2D" uid="uid://bpo6a5f6xtww8" path="res://assets/sprites/plantas/planta_tuberculo-Sheet.png" id="2_wt7kn"]
+[ext_resource type="PackedScene" uid="uid://eapo0u5is86q" path="res://cenas/interecao/area_interacao.tscn" id="3_wt7kn"]
+
+[sub_resource type="Animation" id="Animation_ld1pa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_ihl0r"]
+resource_name = "crescendo_morrendo"
+length = 2.1
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.90000004, 1.2, 1.5, 1.8000001, 2.1000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 5, 6, 7, 8]
+}
+
+[sub_resource type="Animation" id="Animation_wt7kn"]
+resource_name = "crescendo_sem_fruta"
+length = 1.2
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9000001, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xe0cv"]
+_data = {
+&"RESET": SubResource("Animation_ld1pa"),
+&"crescendo_morrendo": SubResource("Animation_ihl0r"),
+&"crescendo_sem_fruta": SubResource("Animation_wt7kn")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fu62x"]
+radius = 17.029387
+
+[node name="planta_tuberculo" type="Node2D" unique_id=1319082321 groups=["plantas"]]
+script = ExtResource("1_v7udq")
+debug = true
+luz_escolhida = "Verde"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=676798998]
+texture = ExtResource("2_wt7kn")
+hframes = 9
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1050304447]
+libraries/ = SubResource("AnimationLibrary_xe0cv")
+autoplay = &"crescendo_morrendo"
+
+[node name="area_interacao" parent="." unique_id=591702249 instance=ExtResource("3_wt7kn")]
+action_name = "plantar semente"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_interacao" unique_id=655578763]
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_fu62x")
+debug_color = Color(0.83228356, 0.39151636, 0, 0.34300002)

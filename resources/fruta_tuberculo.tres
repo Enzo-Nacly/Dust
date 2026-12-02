@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemInventario" format=3 uid="uid://cbtx2xwsdqxes"]
+
+[ext_resource type="Script" uid="uid://b6qx5su7evvqt" path="res://scripts/resources/inventario/item_inventario.gd" id="1_5ei3q"]
+[ext_resource type="Texture2D" uid="uid://e6p30n77q7nw" path="res://assets/sprites/fruta.png" id="2_gu4vm"]
+
+[resource]
+script = ExtResource("1_5ei3q")
+nome = "fruta tubérculo"
+textura = ExtResource("2_gu4vm")
+metadata/_custom_type_script = "uid://b6qx5su7evvqt"

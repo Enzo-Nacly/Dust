@@ -12,7 +12,7 @@ var interagivel: bool = true
 
 
 func _ready() -> void:
-	interaction_area.interact = Callable(self, "InteracaoTablet1")
+	interaction_area.interacao = Callable(self, "InteracaoTablet1")
 	#tela_sprite.acertou_senha.connect(_on_acertou_senha)
 
 	interaction_area.body_entered.connect(_on_body_entered)

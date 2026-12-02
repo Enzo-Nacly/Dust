@@ -7,7 +7,7 @@ const CAMINHO_SEMENTE_TUBERCULO: String = "res://resources/semente_arvore_tuberc
 @onready var interaction_area: AreaInteracao = $InteractionArea
 
 func _ready() -> void:
-	interaction_area.interact = Callable(self, "intracao_broto")
+	interaction_area.interacao = Callable(self, "intracao_broto")
 
 	interaction_area.body_entered.connect(_on_body_entered)
 	interaction_area.body_exited.connect(_on_body_exited)

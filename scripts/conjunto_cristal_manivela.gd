@@ -23,7 +23,7 @@ var cor_atual: Color = Color.WHITE
 
 
 func _ready() -> void:
-	interaction_area.interact = Callable(self, "girar_manivela")
+	interaction_area.interacao = Callable(self, "girar_manivela")
 	
 	if cores.is_empty():
 		return

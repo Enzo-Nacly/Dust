@@ -56,6 +56,6 @@ func _input(event):
 			icone.hide()
 			animacao.stop()
 
-			await area.interact.call()
+			await area.interacao.call()
 
 			can_interact = true
