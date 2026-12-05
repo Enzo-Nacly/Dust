@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 	_selecionar_slot()
 
 func _temporazicao_visualizao(delta: float) -> void:
-	if (Input.is_action_just_pressed("cima_inventario") or Input.is_action_just_pressed("baixo_inventario")) and Game_Manager.can_move:
+	if (Input.is_action_just_pressed("cima_inventario") or Input.is_action_just_pressed("baixo_inventario")) and Gerenciador_Jogo.pode_mover:
 		ui_inventario.aparecendo = true
 		ui_inventario.desaparecendo = false
 		tempo_espera = TEMPO_TOTAL_ESPERA
@@ -33,7 +33,7 @@ func _temporazicao_visualizao(delta: float) -> void:
 		ui_inventario.desaparecendo = true
 
 func _selecionar_slot() -> void:
-	if not Game_Manager.can_move:
+	if not Gerenciador_Jogo.pode_mover:
 		return
 	
 	if not inventario or not ui_inventario:
@@ -66,7 +66,7 @@ func _selecionar_slot() -> void:
 	item_selecionado_atual = inventario.itens[index_slot_selecionado]
 
 func item_correto(caminho_item_correto: String) -> bool:
-	var item: ItemInventario = GerenciadorInventario.item_selecionado_atual
+	var item: ItemInventario = Gerenciador_Inventario.item_selecionado_atual
 	if item == null:
 		if DEBUG:
 			print("Nenhum item selecionado no inventário.")

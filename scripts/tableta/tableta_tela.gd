@@ -45,9 +45,9 @@ func verificar_senha() -> void:
 			portas[0].abrir()
 		
 		tabletabertoAnimacao.visible = false
-		Game_Manager.out_dialog.emit()
+		Gerenciador_Jogo.out_dialog.emit()
 		sequencia_digitada.clear()
-		Game_Manager.out_dialog.emit()
+		Gerenciador_Jogo.out_dialog.emit()
 
 	else:
 		if debug: print("Senha Incorreta! Tente novamente.")

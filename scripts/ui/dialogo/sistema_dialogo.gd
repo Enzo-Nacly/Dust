@@ -29,7 +29,7 @@ func _process(_delta: float) -> void:
 				player_node = node
 			return
 		
-		Game_Manager.can_move = true
+		Gerenciador_Jogo.pode_mover = true
 		queue_free()
 		return
 	

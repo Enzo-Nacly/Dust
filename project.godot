@@ -25,9 +25,9 @@ buses/default_bus_layout="res://assets/sonoro/default_bus_layout.tres"
 
 [autoload]
 
-GerenciadorInteracao="*uid://b5v60bh8mc13q"
-Game_Manager="*uid://b11wc06ldfudx"
-GerenciadorInventario="*uid://cjg1sav2nqm7u"
+Gerenciador_Interacao="*uid://b5v60bh8mc13q"
+Gerenciador_Jogo="*uid://b11wc06ldfudx"
+Gerenciador_Inventario="*uid://cjg1sav2nqm7u"
 
 [display]
 

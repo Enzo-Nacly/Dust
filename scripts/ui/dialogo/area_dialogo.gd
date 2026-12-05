@@ -31,7 +31,7 @@ func _process(_delta: float) -> void:
 			player_dentro = false
 
 func _ativar_dialogo() -> void:
-	Game_Manager.can_move = false
+	Gerenciador_Jogo.pode_mover = false
 	
 	var sistema_dialogo = sistema_dialogo_preload.instantiate()
 	

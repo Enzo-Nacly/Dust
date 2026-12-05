@@ -11,8 +11,8 @@ extends Movel
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
-	Game_Manager.on_dialog.connect(func(): Game_Manager.can_move = false)
-	Game_Manager.out_dialog.connect(func(): Game_Manager.can_move = true)
+	Gerenciador_Jogo.on_dialog.connect(func(): Gerenciador_Jogo.pode_mover = false)
+	Gerenciador_Jogo.out_dialog.connect(func(): Gerenciador_Jogo.pode_mover = true)
 	
 	_setar_inventario_gerenciador()
 
@@ -26,7 +26,7 @@ func _pegando_direcao() -> int:
 		return 0
 
 func _physics_process(delta: float) -> void:
-	if Game_Manager.can_move == false: 
+	if Gerenciador_Jogo.pode_mover == false: 
 		componente_animacao.animar(0)
 		return
 	
@@ -38,4 +38,4 @@ func _physics_process(delta: float) -> void:
 	finalizar_fisica()
 
 func _setar_inventario_gerenciador() -> void:
-	GerenciadorInventario.inventario = inventario
+	Gerenciador_Inventario.inventario = inventario

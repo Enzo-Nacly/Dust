@@ -35,13 +35,13 @@ func _process(delta: float) -> void:
 		self.sprite.frame = 0
 
 func plantar_semente() -> void:
-	if GerenciadorInventario.item_correto(CAMINHO_SEMENTE):
+	if Gerenciador_Inventario.item_correto(CAMINHO_SEMENTE):
 		semente_plantada = true
-		GerenciadorInventario.retirar_item(CAMINHO_SEMENTE)
+		Gerenciador_Inventario.retirar_item(CAMINHO_SEMENTE)
 		area_interacao.interagivel = false
 
 func pegar_fruta() -> void:
-	GerenciadorInventario.adicionar_item(CAMINHO_FRUTA)
+	Gerenciador_Inventario.adicionar_item(CAMINHO_FRUTA)
 	area_interacao.interagivel = false
 	
 	trocar_animacao("crescendo_sem_fruta")

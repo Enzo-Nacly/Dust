@@ -9,9 +9,9 @@ var interagivel: bool = true:
 		interagivel = valor
 		
 		if not interagivel:
-			GerenciadorInteracao.unregister_area(self)
+			Gerenciador_Interacao.unregister_area(self)
 		elif has_overlapping_bodies():
-			GerenciadorInteracao.register_area(self)
+			Gerenciador_Interacao.register_area(self)
 
 var interacao: Callable = func():
 	pass
@@ -19,7 +19,7 @@ var interacao: Callable = func():
 func _on_body_entered(_body: Node2D) -> void:
 	if not interagivel: return
 	
-	GerenciadorInteracao.register_area(self)
+	Gerenciador_Interacao.register_area(self)
 
 func _on_body_exited(_body: Node2D) -> void:
-	GerenciadorInteracao.unregister_area(self)
+	Gerenciador_Interacao.unregister_area(self)

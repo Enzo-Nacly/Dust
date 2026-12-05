@@ -21,7 +21,7 @@ func _pegando_direcao() -> int:
 	return direcao
 
 func _physics_process(delta: float) -> void:
-	if Game_Manager.can_move == false: return
+	if Gerenciador_Jogo.pode_mover == false: return
 	
 	var direcao = _pegando_direcao()
 	componente_animacao.mudar_direcao_sprite(direcao)

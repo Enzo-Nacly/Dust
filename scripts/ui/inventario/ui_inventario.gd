@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 	self.visible = visivel
 	_fade_in_out(delta)
 	
-	self.inventario = GerenciadorInventario.inventario
+	self.inventario = Gerenciador_Inventario.inventario
 
 func _fade_in_out(delta: float) -> void:
 	if aparecendo:
@@ -80,8 +80,8 @@ func _setar_cor_slot(slot: Panel, cor: Color) -> void:
 func _setar() -> void:
 	await get_tree().process_frame
 	
-	GerenciadorInventario.ui_inventario = self
-	inventario = GerenciadorInventario.inventario
+	Gerenciador_Inventario.ui_inventario = self
+	inventario = Gerenciador_Inventario.inventario
 	
 	_criar_slots()
 	_preencher_slots()
@@ -111,7 +111,7 @@ func _preencher_slots() -> void:
 		slots[i].definir_textura(inventario.itens[i])
 
 func atualizar_ui() -> void:
-	inventario = GerenciadorInventario.inventario
+	inventario = Gerenciador_Inventario.inventario
 	_preencher_slots()
 
 func tocar_troca_selecao() -> void:
