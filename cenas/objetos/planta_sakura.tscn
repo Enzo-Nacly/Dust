@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dhx1um3wuvkxt"]
+
+[ext_resource type="Script" uid="uid://b6hf8kh1vh7e0" path="res://scripts/planta.gd" id="1_dc1e4"]
+[ext_resource type="Texture2D" uid="uid://br535pw6445uv" path="res://assets/sprites/plantas/planta_sakura-Sheet.png" id="2_yroye"]
+
+[sub_resource type="Animation" id="Animation_76rdf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_gc3c0"]
+resource_name = "crescendo_morrendo"
+length = 0.9
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pyolc"]
+_data = {
+&"RESET": SubResource("Animation_76rdf"),
+&"crescendo_morrendo": SubResource("Animation_gc3c0")
+}
+
+[node name="planta_sakura" type="Node2D" unique_id=1265906810 groups=["plantas"]]
+script = ExtResource("1_dc1e4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=764194849]
+position = Vector2(-5, -16)
+texture = ExtResource("2_yroye")
+hframes = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1700918778]
+libraries/ = SubResource("AnimationLibrary_pyolc")
+autoplay = &"crescendo_morrendo"

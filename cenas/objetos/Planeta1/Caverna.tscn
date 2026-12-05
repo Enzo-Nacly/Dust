@@ -4,10 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://dmsqtvj8pt07k" path="res://assets/sprites/Planeta1/Caverna/NovaVerção/Verção 3/Caverna Dentro/FundoFundo.png" id="2_6x7an"]
 [ext_resource type="PackedScene" uid="uid://bqk4sejfo27ot" path="res://cenas/objetos/puzzle_cristal.tscn" id="3_8yo8r"]
 [ext_resource type="PackedScene" uid="uid://dnd1k0rbyh1e3" path="res://cenas/objetos/planta_azul_springues.tscn" id="4_5nl1m"]
+[ext_resource type="PackedScene" uid="uid://exkpa7pmki5" path="res://cenas/objetos/planta_cogumelo.tscn" id="5_a7vus"]
 [ext_resource type="Texture2D" uid="uid://rlntn2i8ww44" path="res://assets/sprites/Planeta1/Caverna/NovaVerção/Verção 3/Caverna Dentro/Varanda.png" id="5_bwehl"]
+[ext_resource type="PackedScene" uid="uid://dhx1um3wuvkxt" path="res://cenas/objetos/planta_sakura.tscn" id="6_a03dy"]
 [ext_resource type="PackedScene" uid="uid://b2d48mie45mch" path="res://cenas/interecao/PontoEscada.tscn" id="6_haigg"]
 [ext_resource type="PackedScene" uid="uid://8v0ysc0nu3kn" path="res://cenas/objetos/planta_tuberculo.tscn" id="6_mvr6p"]
 [ext_resource type="Texture2D" uid="uid://cwkxf2uohs7gt" path="res://assets/sprites/Planeta1/Caverna/NovaVerção/Verção 3/Caverna Dentro/caverna dentro dentro.png" id="7_ovnt6"]
+[ext_resource type="PackedScene" uid="uid://cha1e0o403iqg" path="res://cenas/objetos/planta_flor.tscn" id="7_xb2ok"]
 [ext_resource type="PackedScene" uid="uid://c7y2ssvgk0mef" path="res://cenas/interecao/Entrada.tscn" id="8_dvdt5"]
 [ext_resource type="Texture2D" uid="uid://c48nfpld0dmn8" path="res://assets/sprites/Planeta1/Caverna/NovaVerção/Verção 3/Caverna Dentro/Caverna Dentro fora.png" id="9_hd0tt"]
 [ext_resource type="Script" uid="uid://bglxa15v7rj1m" path="res://cenas/objetos/Planeta1/porta.gd" id="10_wosrm"]
@@ -37,27 +40,28 @@ texture = ExtResource("2_6x7an")
 [node name="Puzzle_cristal" parent="." unique_id=444991581 node_paths=PackedStringArray("plantas") instance=ExtResource("3_8yo8r")]
 z_index = -2
 position = Vector2(60, -65)
-plantas = [NodePath("../planta"), NodePath("../planta2"), NodePath("../planta3"), NodePath("../planta_tuberculo")]
-
-[node name="planta" parent="." unique_id=1265906810 instance=ExtResource("4_5nl1m")]
-light_mask = 2
-position = Vector2(57, 91)
-luz_escolhida = "Ciano"
-
-[node name="planta2" parent="." unique_id=1568853375 instance=ExtResource("4_5nl1m")]
-light_mask = 2
-position = Vector2(-9, 92)
-luz_escolhida = "Amarelo"
-
-[node name="planta3" parent="." unique_id=1540792086 instance=ExtResource("4_5nl1m")]
-light_mask = 2
-position = Vector2(109, 94)
-luz_escolhida = "Verde"
+plantas = [NodePath("../planta_tuberculo"), NodePath("../planta_cogumelo"), NodePath("../planta_sakura"), NodePath("../planta_flor"), NodePath("../planta_azul_springues")]
 
 [node name="planta_tuberculo" parent="." unique_id=1319082321 instance=ExtResource("6_mvr6p")]
 position = Vector2(-55, 76)
 rotation = -0.10473208
 debug = false
+
+[node name="planta_cogumelo" parent="." unique_id=1015110514 instance=ExtResource("5_a7vus")]
+position = Vector2(-22, 93)
+luz_escolhida = "Azul"
+
+[node name="planta_sakura" parent="." unique_id=1265906810 instance=ExtResource("6_a03dy")]
+position = Vector2(17, 93)
+luz_escolhida = "Laranja"
+
+[node name="planta_flor" parent="." unique_id=1738157586 instance=ExtResource("7_xb2ok")]
+position = Vector2(38, 93)
+luz_escolhida = "Ciano"
+
+[node name="planta_azul_springues" parent="." unique_id=112764134 instance=ExtResource("4_5nl1m")]
+position = Vector2(73, 95)
+luz_escolhida = "Roxo"
 
 [node name="Varanda" type="StaticBody2D" parent="." unique_id=2108305771]
 z_as_relative = false

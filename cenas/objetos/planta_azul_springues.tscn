@@ -44,7 +44,7 @@ _data = {
 script = ExtResource("1_7e8lm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=764194849]
-position = Vector2(0, -13)
+position = Vector2(0, -16)
 texture = ExtResource("2_uelwx")
 hframes = 3
 

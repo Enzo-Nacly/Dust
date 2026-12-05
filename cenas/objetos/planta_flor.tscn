@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cha1e0o403iqg"]
+
+[ext_resource type="Script" uid="uid://b6hf8kh1vh7e0" path="res://scripts/planta.gd" id="1_q8am2"]
+[ext_resource type="Texture2D" uid="uid://lcafkj5qo57e" path="res://assets/sprites/plantas/planta_flor-Sheet.png" id="2_v2677"]
+
+[sub_resource type="Animation" id="Animation_5i35q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_dg728"]
+resource_name = "crescendo_morrendo"
+length = 0.9
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vpifj"]
+_data = {
+&"RESET": SubResource("Animation_5i35q"),
+&"crescendo_morrendo": SubResource("Animation_dg728")
+}
+
+[node name="planta_flor" type="Node2D" unique_id=1265906810 groups=["plantas"]]
+script = ExtResource("1_q8am2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=764194849]
+position = Vector2(0, -16)
+texture = ExtResource("2_v2677")
+hframes = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1813801265]
+libraries/ = SubResource("AnimationLibrary_vpifj")
+autoplay = &"crescendo_morrendo"
