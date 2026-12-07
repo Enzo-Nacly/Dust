@@ -3,8 +3,6 @@ extends Movel
 
 @export var inventario: Inventario
 
-#@onready var
-#@onready var
 @onready var componente_animacao: ComponenteAnimacao = get_node("Componentes/ComponenteAnimacao")
 @onready var componente_movimento: ComponenteMovimento = get_node("Componentes/ComponenteMovimento")
 @onready var componente_pulo: ComponentePulo = get_node("Componentes/ComponentePulo")

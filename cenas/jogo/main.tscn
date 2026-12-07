@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ux0228ttqf7j" path="res://cenas/entidades/player.tscn" id="2_h2r2o"]
 [ext_resource type="PackedScene" uid="uid://dhqkejaqlrrec" path="res://cenas/objetos/Planeta1/Caverna.tscn" id="2_x1j5q"]
 [ext_resource type="PackedScene" uid="uid://ckratrq8jvnm8" path="res://cenas/planetas/planeta_roxo.tscn" id="3_pitpt"]
+[ext_resource type="PackedScene" uid="uid://pj4m7i7wbmm8" path="res://cenas/ui/inventario/ui_inventario.tscn" id="5_d58d7"]
 [ext_resource type="Texture2D" uid="uid://b8cv0h2duu03l" path="res://assets/sprites/entidades/quinoyds/quinoyd.png" id="5_h2r2o"]
 [ext_resource type="PackedScene" uid="uid://ddpbjdxd4p07n" path="res://cenas/componentes/area_dialogo.tscn" id="6_pitpt"]
 [ext_resource type="Script" uid="uid://cqpy6dko08c5i" path="res://scripts/resources/dialogo/resource_dialogo_export.gd" id="7_ahwvi"]
@@ -150,6 +151,12 @@ layer = 3
 [node name="ponteiro_mouse" parent="UI" unique_id=1075770505 instance=ExtResource("23_qfvoi")]
 position = Vector2(1, 0)
 
+[node name="ui_inventario" parent="UI" unique_id=34154311 instance=ExtResource("5_d58d7")]
+z_index = 4096
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 9.18
+
 [node name="ceu" type="ColorRect" parent="." unique_id=583502706]
 z_index = -12
 z_as_relative = false
@@ -188,38 +195,42 @@ rotation = -2.3422318
 [node name="Player" parent="." unique_id=440483443 instance=ExtResource("2_h2r2o")]
 position = Vector2(-668, 1225)
 
-[node name="quinoyd_antigo" type="Sprite2D" parent="." unique_id=1290611076]
+[node name="quinoyds" type="Node2D" parent="." unique_id=23979728]
+
+[node name="perto_aterrisagem" type="Node2D" parent="quinoyds" unique_id=1187983488]
+
+[node name="quinoyd_antigo" type="Sprite2D" parent="quinoyds/perto_aterrisagem" unique_id=1290611076]
 position = Vector2(-635, -397)
 rotation = -0.76009536
 texture = ExtResource("5_h2r2o")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="quinoyd_antigo" unique_id=1965227920]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="quinoyds/perto_aterrisagem/quinoyd_antigo" unique_id=1965227920]
 libraries/ = SubResource("AnimationLibrary_5f6nu")
 
-[node name="area_dialogo" parent="." unique_id=1334098430 instance=ExtResource("6_pitpt")]
+[node name="area_dialogo" parent="quinoyds/perto_aterrisagem" unique_id=1334098430 instance=ExtResource("6_pitpt")]
 position = Vector2(977, 560.99994)
 scale = Vector2(0.99999994, 0.99999994)
 dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_ocy8p"), SubResource("Resource_a0ts5"), SubResource("Resource_asx2g")])
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="area_dialogo" unique_id=85451978]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/perto_aterrisagem/area_dialogo" unique_id=85451978]
 position = Vector2(-1610.9998, -956.99994)
 rotation = 2.4836035
 scale = Vector2(0.07086741, 0.07704576)
 shape = SubResource("CircleShape2D_fu62x")
 debug_color = Color(0.7791123, 0.42960393, 0.24263477, 0.41960785)
 
-[node name="quinoyd_antigo2" type="Sprite2D" parent="." unique_id=1738981938]
+[node name="quinoyd_antigo2" type="Sprite2D" parent="quinoyds/perto_aterrisagem" unique_id=1738981938]
 position = Vector2(-437.84543, -519.8454)
 rotation = -0.76009536
 texture = ExtResource("5_h2r2o")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="quinoyd_antigo2" unique_id=457360064]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="quinoyds/perto_aterrisagem/quinoyd_antigo2" unique_id=457360064]
 libraries/ = SubResource("AnimationLibrary_5f6nu")
 
-[node name="area_dialogo2" parent="." unique_id=843434367 instance=ExtResource("6_pitpt")]
+[node name="area_dialogo2" parent="quinoyds/perto_aterrisagem" unique_id=843434367 instance=ExtResource("6_pitpt")]
 dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_d58d7"), SubResource("Resource_1tpdm")])
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="area_dialogo2" unique_id=729318403]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/perto_aterrisagem/area_dialogo2" unique_id=729318403]
 position = Vector2(-439, -520)
 shape = SubResource("CircleShape2D_4ptcv")
 debug_color = Color(0.90165967, 0.31050876, 0, 0.41960785)
