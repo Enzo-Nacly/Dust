@@ -150,9 +150,9 @@ position = Vector2(98.5, 76.75)
 disabled = true
 
 [node name="Camera2D" type="Camera2D" parent="Entrada3" unique_id=1443595181]
-position = Vector2(66, 27)
+position = Vector2(52.000004, -31)
 ignore_rotation = false
-zoom = Vector2(2.5, 2.5)
+zoom = Vector2(2.3, 2.3)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=2031117191]
 position = Vector2(95, 79)
