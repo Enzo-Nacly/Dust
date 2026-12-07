@@ -155,7 +155,6 @@ position = Vector2(1, 0)
 z_index = 4096
 size_flags_horizontal = 3
 size_flags_vertical = 3
-size_flags_stretch_ratio = 9.18
 
 [node name="ceu" type="ColorRect" parent="." unique_id=583502706]
 z_index = -12
@@ -262,6 +261,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17930603, 0.37526703, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=1326896759]
 environment = SubResource("Environment_k41lo")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="SubViewportContainer/SubViewport" unique_id=1883843973]
+transform = Transform3D(0.99831086, -0.058099683, 0, 0.05673907, 0.97493166, -0.2151486, 0.012500066, 0.21478516, 0.97658134, -0.13965154, 2.0453997, 3.9035215)
+light_color = Color(0.99750775, 0.80524164, 0.7654049, 1)
+light_energy = 1.63
+light_size = 1.0
+area_range = 12.171
+area_attenuation = 1.214
+area_normalize_energy = false
 
 [node name="planeta_roxo" parent="." unique_id=1866348177 instance=ExtResource("3_pitpt")]
 position = Vector2(-1, 399)
@@ -578,12 +586,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.193153, 0.41460896, 0)
 transform = Transform3D(-0.9998924, -1.2405573e-09, 0.014669783, 0.0049406616, 0.94157916, 0.3367556, -0.013812763, 0.33679184, -0.94147784, 15.758244, 3.8948739, -5.7613535)
 fov = 60.835434
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer2/SubViewport" unique_id=1255939766]
-transform = Transform3D(1, 0, 0, 0, 0.17880236, 0.983885, 0, -0.983885, 0.17880236, 0, 3.7456143, -6.606593)
-light_color = Color(0.9536194, 0.9235478, 0.88595384, 1)
-light_energy = 1.328
-light_indirect_energy = 7.881
-shadow_enabled = true
+[node name="AreaLight3D" type="AreaLight3D" parent="SubViewportContainer2/SubViewport" unique_id=2117416046]
+transform = Transform3D(0.99831086, -0.058099683, -1.6037771e-09, 0.056084387, 0.9636825, -0.26109517, 0.01516955, 0.26065412, 0.9653131, 15.600424, -0.17609406, 2.678822)
+light_color = Color(0.99750775, 0.80524164, 0.7654049, 1)
+light_energy = 1.63
+light_size = 1.0
+area_range = 12.171
+area_attenuation = 1.214
+area_normalize_energy = false
 
 [node name="SubViewportContainer3" type="SubViewportContainer" parent="." unique_id=771760886]
 offset_right = 40.0
