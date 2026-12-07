@@ -39,11 +39,11 @@ func _on_jogar_pressed() -> void:
 		botao.visible = false
 	
 	await get_tree().process_frame
-	animation_player.play("cena1")
-	await animation_player.animation_finished
+	#animation_player.play("cena1")
+	#await animation_player.animation_finished
 	
 	if is_inside_tree() and get_tree() != null:
-		get_tree().change_scene_to_file("res://cenas/jogo/main.tscn")
+		get_tree().change_scene_to_file("res://cenas/jogo/Inicio/inicio.tscn")
 
 func _on_sair_pressed() -> void:
 	await get_tree().process_frame

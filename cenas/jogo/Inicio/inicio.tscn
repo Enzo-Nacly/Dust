@@ -1,0 +1,281 @@
+[gd_scene format=3 uid="uid://bnv4k3qnod4l4"]
+
+[ext_resource type="Script" uid="uid://83nmld8mi8uh" path="res://cenas/jogo/Inicio/inicio3D.gd" id="1_6adex"]
+[ext_resource type="PackedScene" uid="uid://d0vkpmadtf3hx" path="res://assets/3D/NaveNova.gltf" id="1_oj8im"]
+[ext_resource type="Texture2D" uid="uid://olyinohlg7be" path="res://assets/3D/espcaopro3d.png" id="2_rxyp4"]
+[ext_resource type="Script" uid="uid://djyuyb63m8gie" path="res://cenas/jogo/Inicio/character_body_3d.gd" id="3_7vtj8"]
+[ext_resource type="Script" uid="uid://bgir7akwr2v28" path="res://cenas/jogo/Inicio/meteorozão.gd" id="3_bu80f"]
+[ext_resource type="PackedScene" uid="uid://lnpkqx7du8s5" path="res://assets/3D/meteoro.gltf" id="4_7ieoe"]
+[ext_resource type="PackedScene" uid="uid://flxs1maxpi1q" path="res://assets/3D/Planet.gltf" id="5_53h8f"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_53h8f"]
+panorama = ExtResource("2_rxyp4")
+filter = false
+
+[sub_resource type="Sky" id="Sky_6adex"]
+sky_material = SubResource("PanoramaSkyMaterial_53h8f")
+radiance_size = 6
+
+[sub_resource type="Environment" id="Environment_rxyp4"]
+background_mode = 2
+sky = SubResource("Sky_6adex")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k41lo"]
+size = Vector3(1.9481201, 1.3751221, 2.3270874)
+
+[sub_resource type="Animation" id="Animation_bu80f"]
+resource_name = "Caindo"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport2/NaveNovaCutscene:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.6222565, -29.865314, 1.222338), Vector3(-0.6222565, -113.498184, 1.222338)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport2/NaveNovaCutscene:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.1484267, -0.6754424, 0), Vector3(-1.1484267, 62.831852, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport2/Camera3Dcutscene:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-7.723771, -26.81122, -7.192457)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport2/Camera3Dcutscene:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.77164054, -2.3512595, 0.017411027)]
+}
+
+[sub_resource type="Animation" id="Animation_rxyp4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport2/Camera3Dcutscene:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.8239584, 0, -12.440179)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport2/NaveNovaCutscene:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.6222565, 0.20444155, 1.222338)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport2/NaveNovaCutscene:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport2/Camera3Dcutscene:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -2.922844, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport2/NaveNovaCutscene:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_6adex"]
+resource_name = "iniciodaGamaplay3d"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportContainer/SubViewport2/Camera3Dcutscene:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.3633333, 1.3666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector3(3.1055903, 0, -12.984639), Vector3(-6.969908, 2.1282341, -24.763565), Vector3(-6.969908, 2.1282341, -24.763565)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport2/NaveNovaCutscene:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.9333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.6222565, 0.20444155, 1.222338), Vector3(-0.6222565, 0.20444155, -35.790916)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SubViewportContainer/SubViewport2/NaveNovaCutscene:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SubViewportContainer/SubViewport2/Camera3Dcutscene:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.3666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector3(0, -2.922844, 0), Vector3(-0.14205809, -2.3897142, 0.15026402)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SubViewportContainer/SubViewport2/NaveNovaCutscene:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7vtj8"]
+_data = {
+&"Caindo": SubResource("Animation_bu80f"),
+&"RESET": SubResource("Animation_rxyp4"),
+&"iniciodaGamaplay3d": SubResource("Animation_6adex")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tu8j1"]
+size = Vector3(2.4125366, 2.2852173, 3.8903809)
+
+[node name="Inicio" type="Node3D" unique_id=2108154786]
+script = ExtResource("1_6adex")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1215566454]
+environment = SubResource("Environment_rxyp4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=110710347]
+transform = Transform3D(0.1565157, 0, -0.9876755, 0, 1, 0, 0.9876755, 0, 0.1565157, -21.587267, 0, 0)
+light_color = Color(0.7791894, 0.5209725, 0.29320082, 1)
+light_energy = 3.586
+shadow_enabled = true
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=2138630084]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 5
+mouse_target = true
+
+[node name="SubViewport2" type="SubViewport" parent="SubViewportContainer" unique_id=1398723035]
+handle_input_locally = false
+size = Vector2i(230, 129)
+render_target_update_mode = 4
+
+[node name="meteorozão" type="StaticBody3D" parent="SubViewportContainer/SubViewport2" unique_id=1717354026 node_paths=PackedStringArray("nave")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9989038, 1.1182418, -12.919842)
+script = ExtResource("3_bu80f")
+nave = NodePath("../Nave")
+
+[node name="meteoro" parent="SubViewportContainer/SubViewport2/meteorozão" unique_id=336733636 instance=ExtResource("4_7ieoe")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport2/meteorozão" unique_id=205137483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36517286, 0.18756104, -0.051361084)
+shape = SubResource("BoxShape3D_k41lo")
+
+[node name="Planet" parent="SubViewportContainer/SubViewport2" unique_id=1305751043 instance=ExtResource("5_53h8f")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -52.308254, -710.01074, -33.732418)
+
+[node name="Camera3Dcutscene" type="Camera3D" parent="SubViewportContainer/SubViewport2" unique_id=1437480115]
+transform = Transform3D(-0.97616976, 0, -0.21700832, 0, 1, 0, 0.21700834, 0, -0.9761697, 1.8239584, 0, -12.440179)
+
+[node name="NaveNovaCutscene" parent="SubViewportContainer/SubViewport2" unique_id=550465033 instance=ExtResource("1_oj8im")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1, -0.6222565, 0.20444155, 1.222338)
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport2" unique_id=584470123]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_7vtj8")
+
+[node name="Nave" type="CharacterBody3D" parent="SubViewportContainer/SubViewport2" unique_id=462848563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 23.633564)
+script = ExtResource("3_7vtj8")
+
+[node name="NaveNova" parent="SubViewportContainer/SubViewport2/Nave" unique_id=278293504 instance=ExtResource("1_oj8im")]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport2/Nave" unique_id=115303278]
+transform = Transform3D(1, 0, 0, 0, 0.9616267, 0.27436113, 0, -0.27436113, 0.9616267, 0, 3.584, 28.52766)
+rotation_order = 5
+top_level = true
+doppler_tracking = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport2/Nave" unique_id=481219237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35610962, 0.38095093, -1.4451904)
+shape = SubResource("BoxShape3D_tu8j1")

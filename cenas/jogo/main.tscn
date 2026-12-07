@@ -131,7 +131,12 @@ metadata/_custom_type_script = "uid://uaam2kd3rb80"
 [sub_resource type="CircleShape2D" id="CircleShape2D_4ptcv"]
 radius = 21.023796
 
+[sub_resource type="Environment" id="Environment_k41lo"]
+ambient_light_color = Color(0.6549272, 0.3530727, 0.09803649, 1)
+
 [node name="main" type="Node2D" unique_id=522489995]
+
+[node name="quinoyd" parent="." unique_id=1744073481 instance=ExtResource("21_xnaut")]
 
 [node name="musica_ambiente" type="AudioStreamPlayer2D" parent="." unique_id=1750106189]
 stream = ExtResource("1_qfvoi")
@@ -224,23 +229,28 @@ position = Vector2(928, -111)
 rotation = 1.0524335
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1218180735]
-offset_left = 985.00006
-offset_top = -253.00006
-offset_right = 1497.0
-offset_bottom = 258.99994
+offset_left = 977.0
+offset_top = -250.0
+offset_right = 1489.0
+offset_bottom = 262.0
 rotation = 1.0253506
 scale = Vector2(0.40657356, 0.40657356)
+stretch_shrink = 3
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1075015012]
 transparent_bg = true
 handle_input_locally = false
 render_target_update_mode = 4
 
-[node name="CasaGrande" parent="SubViewportContainer/SubViewport" unique_id=1081651192 instance=ExtResource("22_xnaut")]
-
-[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/CasaGrande" unique_id=1523595115]
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1523595115]
 transform = Transform3D(-0.9998924, -2.8337258e-10, 0.0146697825, -0.004834405, 0.94413865, -0.32951304, -0.013850308, -0.32954848, -0.9440371, 0.30680883, 0.23479629, -5.7492733)
 fov = 60.835434
+
+[node name="CasaGrande" parent="SubViewportContainer/SubViewport" unique_id=1081651192 instance=ExtResource("22_xnaut")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17930603, 0.37526703, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=1326896759]
+environment = SubResource("Environment_k41lo")
 
 [node name="planeta_roxo" parent="." unique_id=1866348177 instance=ExtResource("3_pitpt")]
 position = Vector2(-1, 399)
@@ -534,7 +544,7 @@ rotation = 1.0629056
 scale = Vector2(1.2261153, 1.2261153)
 texture = ExtResource("20_x1j5q")
 
-[node name="quinoyd_novo" parent="." unique_id=1744073481 instance=ExtResource("21_xnaut")]
+[node name="quinoyd_novo" parent="." unique_id=203018986 instance=ExtResource("21_xnaut")]
 position = Vector2(-841, -187)
 
 [node name="SubViewportContainer2" type="SubViewportContainer" parent="." unique_id=846365619]
@@ -557,13 +567,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.193153, 0.41460896, 0)
 transform = Transform3D(-0.9998924, -1.2405573e-09, 0.014669783, 0.0049406616, 0.94157916, 0.3367556, -0.013812763, 0.33679184, -0.94147784, 15.758244, 3.8948739, -5.7613535)
 fov = 60.835434
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer2/SubViewport" unique_id=1994408720]
-transform = Transform3D(-0.32446763, 0.91680974, 0.23276767, 0.90184647, 0.22562252, 0.3684664, 0.28529593, 0.32947612, -0.90002877, 18.08683, 3.2194142, -9.948746)
-light_energy = 0.5
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer2/SubViewport" unique_id=1255939766]
+transform = Transform3D(1, 0, 0, 0, 0.17880236, 0.983885, 0, -0.983885, 0.17880236, 0, 3.7456143, -6.606593)
+light_color = Color(0.9536194, 0.9235478, 0.88595384, 1)
+light_energy = 1.328
+light_indirect_energy = 7.881
 shadow_enabled = true
-shadow_bias = 0.0
-directional_shadow_split_1 = 0.11
-directional_shadow_max_distance = 100.8
 
 [node name="SubViewportContainer3" type="SubViewportContainer" parent="." unique_id=771760886]
 offset_right = 40.0
