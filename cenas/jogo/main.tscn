@@ -154,7 +154,7 @@ position = Vector2(-852, 1081)
 rotation = -2.3422318
 
 [node name="Player" parent="." unique_id=440483443 instance=ExtResource("2_h2r2o")]
-position = Vector2(-668, 1225)
+position = Vector2(-901, -128)
 
 [node name="quinoyds" type="Node2D" parent="." unique_id=23979728]
 
