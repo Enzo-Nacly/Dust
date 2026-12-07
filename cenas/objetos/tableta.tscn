@@ -201,6 +201,7 @@ shape = SubResource("CircleShape2D_xkdrn")
 
 [node name="tableta_tela_sprite" type="Sprite2D" parent="InteractionArea/CanvasLayer" unique_id=163127923]
 visible = false
+light_mask = 0
 position = Vector2(575, 325)
 scale = Vector2(3, 3)
 texture = ExtResource("4_c1ggw")

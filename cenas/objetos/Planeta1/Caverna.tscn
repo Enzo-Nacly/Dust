@@ -97,6 +97,16 @@ polygon = PackedVector2Array(206, 178, 315, 169, 76, -255, -225, 170, -75, 180, 
 [node name="Entrada3" parent="." unique_id=780711883 node_paths=PackedStringArray("anterior") instance=ExtResource("8_dvdt5")]
 anterior = NodePath("Entrada")
 
+[node name="PointLight2D2" type="PointLight2D" parent="Entrada3" unique_id=230186595]
+position = Vector2(-26, 63.99997)
+scale = Vector2(0.4885254, 0.5632289)
+energy = 1.45
+range_z_min = 0
+range_z_max = 0
+range_layer_max = 1
+shadow_enabled = true
+texture = ExtResource("17_5xjvm")
+
 [node name="CavernaDentroFora" type="Sprite2D" parent="Entrada3" unique_id=1881607259]
 texture = ExtResource("9_hd0tt")
 
@@ -159,11 +169,4 @@ position = Vector2(95, 79)
 scale = Vector2(0.19824216, 0.40136716)
 energy = 5.0
 range_item_cull_mask = 30
-texture = ExtResource("17_5xjvm")
-
-[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=230186595]
-position = Vector2(-26, 63.99997)
-scale = Vector2(0.4885254, 0.5632289)
-energy = 1.45
-shadow_enabled = true
 texture = ExtResource("17_5xjvm")
