@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemInventario" format=3 uid="uid://52oxw0pa8gf"]
+
+[ext_resource type="Script" uid="uid://b6qx5su7evvqt" path="res://scripts/resources/inventario/item_inventario.gd" id="1_puwoa"]
+[ext_resource type="Texture2D" uid="uid://dpnf8d85uh46c" path="res://assets/sprites/menu/poroso/atmosfera.png" id="2_puwoa"]
+
+[resource]
+script = ExtResource("1_puwoa")
+nome = "Pontencilazador de Motor interstellar"
+textura = ExtResource("2_puwoa")
+metadata/_custom_type_script = "uid://b6qx5su7evvqt"

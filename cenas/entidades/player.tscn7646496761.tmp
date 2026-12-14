@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://ux0228ttqf7j"]
+
+[ext_resource type="Script" uid="uid://dcjuqywql3jc4" path="res://scripts/entidades/player.gd" id="1_uuqyi"]
+[ext_resource type="Texture2D" uid="uid://jlhgfnpfr3p7" path="res://assets/sprites/animacoes/explorer_berna 31.08-Sheet.png" id="2_6ql6w"]
+[ext_resource type="Resource" uid="uid://bplavfkvwy75c" path="res://resources/player_inventario.tres" id="2_55ggn"]
+[ext_resource type="Script" uid="uid://h6wfdw1onmno" path="res://scripts/componentes/componente_rotacao.gd" id="4_lxx67"]
+[ext_resource type="Script" uid="uid://dhm6j02iw2vrm" path="res://scripts/componentes/componente_movimento.gd" id="5_6ql6w"]
+[ext_resource type="Script" uid="uid://bi44habvi5v0" path="res://scripts/componentes/componente_pulo.gd" id="6_55ggn"]
+[ext_resource type="Script" uid="uid://camujvpkdi7li" path="res://scripts/componentes/componente_gravidade.gd" id="6_lxx67"]
+[ext_resource type="Script" uid="uid://idpvhq8hfapr" path="res://scripts/componentes/componente_animacao.gd" id="7_6ql6w"]
+[ext_resource type="Script" uid="uid://h8qc31o42xwr" path="res://scripts/componentes/componente_sonoro.gd" id="9_k6ct6"]
+[ext_resource type="AudioStream" uid="uid://ikdop4ex8rav" path="res://assets/sonoro/sfx/passos_pes/passo_pe_terra_2.wav" id="11_olhkd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55ggn"]
+atlas = ExtResource("2_6ql6w")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgxua"]
+atlas = ExtResource("2_6ql6w")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6ct6"]
+atlas = ExtResource("2_6ql6w")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olhkd"]
+atlas = ExtResource("2_6ql6w")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svd2p"]
+atlas = ExtResource("2_6ql6w")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n8ey3"]
+atlas = ExtResource("2_6ql6w")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjdc8"]
+atlas = ExtResource("2_6ql6w")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx6gb"]
+atlas = ExtResource("2_6ql6w")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fu62x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_55ggn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgxua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6ct6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olhkd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svd2p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n8ey3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjdc8")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx6gb")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hlp2g"]
+size = Vector2(2.4615388, 4.1538467)
+
+[node name="Player" type="CharacterBody2D" unique_id=514355837 groups=["player"]]
+z_index = 3
+collision_layer = 3
+script = ExtResource("1_uuqyi")
+inventario = ExtResource("2_55ggn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=763007227]
+sprite_frames = SubResource("SpriteFrames_fu62x")
+animation = &"andando"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1914463975]
+ignore_rotation = false
+zoom = Vector2(3, 3)
+position_smoothing_speed = 0.1
+rotation_smoothing_speed = 0.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1715437799]
+position = Vector2(1.000001, 2.499998)
+scale = Vector2(6.5, 6.5)
+shape = SubResource("RectangleShape2D_hlp2g")
+
+[node name="Componentes" type="Node" parent="." unique_id=813608034]
+
+[node name="ComponenteGravidade" type="Node" parent="Componentes" unique_id=1304498135]
+script = ExtResource("6_lxx67")
+metadata/_custom_type_script = "uid://camujvpkdi7li"
+
+[node name="ComponenteRotacao" type="Node" parent="Componentes" unique_id=1348905474]
+script = ExtResource("4_lxx67")
+metadata/_custom_type_script = "uid://h6wfdw1onmno"
+
+[node name="ComponenteMovimento" type="Node" parent="Componentes" unique_id=856588432]
+script = ExtResource("5_6ql6w")
+metadata/_custom_type_script = "uid://dhm6j02iw2vrm"
+
+[node name="ComponentePulo" type="Node" parent="Componentes" unique_id=940256515]
+script = ExtResource("6_55ggn")
+metadata/_custom_type_script = "uid://bi44habvi5v0"
+
+[node name="ComponenteAnimacao" type="Node" parent="Componentes" unique_id=1053922751 node_paths=PackedStringArray("sprite")]
+script = ExtResource("7_6ql6w")
+index_sprite_pe_chao = Array[int]([1, 4])
+sprite = NodePath("../../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://idpvhq8hfapr"
+
+[node name="ComponenteSonoro" type="Node" parent="Componentes" unique_id=1756421898]
+script = ExtResource("9_k6ct6")
+metadata/_custom_type_script = "uid://h8qc31o42xwr"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1758184157]
+stream = ExtResource("11_olhkd")
+volume_db = -5.0
+bus = &"SFX"

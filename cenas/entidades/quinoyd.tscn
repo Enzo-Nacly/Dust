@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dr6b4bbvacs61" path="res://scripts/entidades/quinoyd.gd" id="1_24ap5"]
 [ext_resource type="Texture2D" uid="uid://b8cv0h2duu03l" path="res://assets/sprites/entidades/quinoyds/quinoyd.png" id="1_mlb7l"]
+[ext_resource type="PackedScene" uid="uid://ducm57nikiwij" path="res://cenas/componentes/gravity_rotation_component_objects.tscn" id="3_37ysa"]
 [ext_resource type="Script" uid="uid://camujvpkdi7li" path="res://scripts/componentes/componente_gravidade.gd" id="3_kqu61"]
 [ext_resource type="Script" uid="uid://h6wfdw1onmno" path="res://scripts/componentes/componente_rotacao.gd" id="4_37ysa"]
 [ext_resource type="Script" uid="uid://dhm6j02iw2vrm" path="res://scripts/componentes/componente_movimento.gd" id="5_1qpsq"]
@@ -41,6 +42,8 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_fu62x")
 
 [node name="Componentes" type="Node" parent="." unique_id=2114584464]
+
+[node name="GravityRotationComponentObjects" parent="Componentes" unique_id=374240960 instance=ExtResource("3_37ysa")]
 
 [node name="ComponenteGravidade" type="Node" parent="Componentes" unique_id=1516787725]
 script = ExtResource("3_kqu61")

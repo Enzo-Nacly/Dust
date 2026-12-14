@@ -46,6 +46,17 @@ _subresources={
 "use_external/fallback_path": "",
 "use_external/path": ""
 }
+},
+"meshes": {
+"CasaGrande_mesh": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 1,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": false,
+"save_to_file/fallback_path": "",
+"save_to_file/path": ""
+}
 }
 }
 gltf/naming_version=2

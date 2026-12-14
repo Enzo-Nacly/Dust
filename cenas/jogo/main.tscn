@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c5a31mfdo1ppc"]
 
+[ext_resource type="Script" uid="uid://cbpdceqy3titn" path="res://cenas/jogo/main.gd" id="1_g1ftk"]
 [ext_resource type="AudioStream" uid="uid://dv0y5jqon8wga" path="res://assets/sonoro/musica/planeta_roxo/ambiente.wav" id="1_qfvoi"]
 [ext_resource type="Script" uid="uid://b77e64cx0tirm" path="res://scripts/musica_ambiente.gd" id="2_bpkxn"]
 [ext_resource type="PackedScene" uid="uid://ux0228ttqf7j" path="res://cenas/entidades/player.tscn" id="2_h2r2o"]
@@ -10,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://ddpbjdxd4p07n" path="res://cenas/componentes/area_dialogo.tscn" id="6_pitpt"]
 [ext_resource type="Script" uid="uid://cqpy6dko08c5i" path="res://scripts/resources/dialogo/resource_dialogo_export.gd" id="7_ahwvi"]
 [ext_resource type="Script" uid="uid://uaam2kd3rb80" path="res://scripts/resources/dialogo/resource_funcao_dialogo.gd" id="8_l7l8e"]
+[ext_resource type="PackedScene" uid="uid://d0vkpmadtf3hx" path="res://assets/3D/NaveNova.gltf" id="11_1ihq3"]
 [ext_resource type="Texture2D" uid="uid://duptog1g3ii20" path="res://assets/sprites/entidades/quinoyds/falando/padrao.png" id="11_qabof"]
 [ext_resource type="Script" uid="uid://dfje3vb4ru0hm" path="res://scripts/resources/dialogo/resource_texto_dialogo.gd" id="12_e1ykf"]
 [ext_resource type="Texture2D" uid="uid://cnxm6jpgvsg8s" path="res://assets/sprites/entidades/quinoyds/falando/tontinho.png" id="13_acw65"]
@@ -20,15 +22,90 @@
 [ext_resource type="Texture2D" uid="uid://bdppo2ps2rsxi" path="res://assets/sprites/Planeta1/Arvores/arvoresnafrente3.png" id="16_5bydj"]
 [ext_resource type="Texture2D" uid="uid://c5y0f0yj0je6f" path="res://assets/sprites/Planeta1/Arvores/arvoresnafrente2.png" id="16_ysqms"]
 [ext_resource type="Texture2D" uid="uid://b47b0ynbsk175" path="res://assets/sprites/Planeta1/Arvores/arvoresnafrente4.png" id="17_x1j5q"]
+[ext_resource type="Texture2D" uid="uid://cyehvmavucn75" path="res://assets/sprites/entidades/quinoyds/falando/QuinoydAnciaoFalando-Sheet.png" id="18_lkiiq"]
+[ext_resource type="Resource" uid="uid://cbtx2xwsdqxes" path="res://resources/fruta_tuberculo.tres" id="19_y87pw"]
+[ext_resource type="Script" uid="uid://d4edsf62wupw8" path="res://scripts/resources/dialogo/condicao_item_dialogo.gd" id="20_lkiiq"]
 [ext_resource type="Texture2D" uid="uid://benli3tdqbp4h" path="res://assets/sprites/Planeta1/Cidade Quinoyd/Casas/casa_quinoyd_generica.png" id="20_x1j5q"]
 [ext_resource type="Texture2D" uid="uid://udn1v25vklho" path="res://assets/sprites/texturas/2d_lights_and_shadows_neutral_point_light.webp" id="21_cdns1"]
 [ext_resource type="PackedScene" uid="uid://cxa7nhc84kxt" path="res://cenas/entidades/quinoyd.tscn" id="21_xnaut"]
+[ext_resource type="Texture2D" uid="uid://crh82mfx5jrm0" path="res://assets/sprites/entidades/quinoyds/QuinoydAnciao.png" id="22_7joah"]
 [ext_resource type="PackedScene" uid="uid://brkdrvknhipp0" path="res://assets/3D/CasaGrande.gltf" id="22_xnaut"]
 [ext_resource type="PackedScene" uid="uid://imoc6uupegq6" path="res://assets/3D/Casamedia.gltf" id="23_bpkxn"]
 [ext_resource type="PackedScene" uid="uid://dpv2crtxxge4f" path="res://cenas/ui/ponteiro_mouse.tscn" id="23_qfvoi"]
+[ext_resource type="PackedScene" uid="uid://djw8xcko7dubo" path="res://assets/3D/CasaSimples.gltf" id="26_a0ts5"]
+[ext_resource type="PackedScene" uid="uid://ducm57nikiwij" path="res://cenas/componentes/gravity_rotation_component_objects.tscn" id="30_1ihq3"]
+[ext_resource type="Script" uid="uid://d2nh5gvcmah1h" path="res://cenas/jogo/nave.gd" id="31_qkbjd"]
+[ext_resource type="PackedScene" uid="uid://eapo0u5is86q" path="res://cenas/interecao/area_interacao.tscn" id="32_62s3s"]
+[ext_resource type="Texture2D" uid="uid://ccjryx4hfwtk4" path="res://assets/sprites/Planeta1/PuzleArpa/Passaro.png" id="37_dc18w"]
+[ext_resource type="Texture2D" uid="uid://cacwt11vclqll" path="res://assets/sprites/Planeta1/PuzleArpa/arpa.png" id="38_ky7t7"]
+[ext_resource type="Script" uid="uid://c3ouflhrx2365" path="res://cenas/jogo/tocarSom.gd" id="38_ncxux"]
+[ext_resource type="Script" uid="uid://ccdfdi5trm7eq" path="res://cenas/jogo/arpa.gd" id="39_11lh1"]
+[ext_resource type="Script" uid="uid://c1cofybih0bu" path="res://cenas/jogo/arpa_grande.gd" id="40_v6h53"]
+[ext_resource type="AudioStream" uid="uid://e3udx80jhhc0" path="res://assets/sonoro/sfx/Arpa/hitjam-harp-2026-12-14-0313.wav" id="41_11lh1"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_pi0el"]
 polygon = PackedVector2Array(-901, 833, -887, 863, -868, 895, -847, 930, -817, 976, -799, 998, -776, 1029, -755, 1054, -731, 1080, -715, 1098, -692, 1075, -892, 822)
+
+[sub_resource type="Resource" id="Resource_nvye3"]
+script = ExtResource("12_e1ykf")
+texto = "E ai seu Merdinha"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_y87pw"]
+script = ExtResource("12_e1ykf")
+texto = "Vai catar Coquinho"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_tahgd"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "Bem meu Jovem, vejo que você realmente tem um grende coração"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_h6lo6"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "Muito obrigado por trazer a fruta."
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_202dt"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "Mas como Forma de agredecimento gostaria de lhe o ferecer isso."
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_lh1bt"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "Não sei bem oque é, mas acredito que possa te ajudar!"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_5vhui"]
+script = ExtResource("8_l7l8e")
+nome_autoload = "Gerenciador_Inventario"
+nome_funcao = "retirar_item"
+parametros_funcao = ["res://resources/fruta_tuberculo.tres", false]
+metadata/_custom_type_script = "uid://uaam2kd3rb80"
+
+[sub_resource type="Resource" id="Resource_au65a"]
+script = ExtResource("8_l7l8e")
+nome_autoload = "Gerenciador_Inventario"
+nome_funcao = "adicionar_item"
+parametros_funcao = ["res://resources/pontecilizador_motor_interstellar.tres"]
+metadata/_custom_type_script = "uid://uaam2kd3rb80"
+
+[sub_resource type="Resource" id="Resource_yntwl"]
+script = ExtResource("20_lkiiq")
+item_necessario = ExtResource("19_y87pw")
+dialogo_se_possuir = Array[ExtResource("7_ahwvi")]([SubResource("Resource_tahgd"), SubResource("Resource_h6lo6"), SubResource("Resource_202dt"), SubResource("Resource_lh1bt"), SubResource("Resource_5vhui"), SubResource("Resource_au65a")])
+dialogo_se_nao_possuir = Array[ExtResource("7_ahwvi")]([SubResource("Resource_nvye3"), SubResource("Resource_y87pw")])
+metadata/_custom_type_script = "uid://d4edsf62wupw8"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k41lo"]
 
 [sub_resource type="Animation" id="Animation_pitpt"]
 length = 0.001
@@ -132,17 +209,631 @@ metadata/_custom_type_script = "uid://uaam2kd3rb80"
 [sub_resource type="CircleShape2D" id="CircleShape2D_4ptcv"]
 radius = 21.023796
 
-[sub_resource type="Environment" id="Environment_k41lo"]
-ambient_light_color = Color(0.6549272, 0.3530727, 0.09803649, 1)
+[sub_resource type="Animation" id="Animation_v6h53"]
+resource_name = "PassarosResolvidos"
+length = 4.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PuzlePassaros/StaticBody2D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(187, 736)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PuzlePassaros/StaticBody2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(844, 1026.9999), Vector2(1883, 804)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PuzlePassaros/StaticBody2D2/AnimatedSprite2D2:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.09),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"Cantando", &"Voando"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PuzlePassaros/StaticBody2D/AnimatedSprite2D2:animation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"Cantando", &"Voando"]
+}
+
+[sub_resource type="Animation" id="Animation_7joah"]
+resource_name = "QuedaInicial"
+length = 5.233333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Nave:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(951.3667, 951.36646)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Nave:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.43, 5, 5.233333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-2503, -149.00002), Vector2(-2503, -149.00002), Vector2(-1133, -7.9998627), Vector2(-1015.0001, -161.99998)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Nave:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.8464738, 55.51019685967965]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Nave:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.4333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(0.4, 0.4)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Nave:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 4.97),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0.05882353, 1), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera2DAnimacao:zoom")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3.42, 5.233333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera2DAnimacao:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 3.42, 5.233333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-2048, -230), Vector2(-2048, -230), Vector2(-882, -193)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Player:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 5.233333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Nave/SubViewport2/NaveNova:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 3.38, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 125.663704), Vector3(125.663704, -0.4956735, 3.1415927)]
+}
+
+[sub_resource type="Animation" id="Animation_62s3s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Nave:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(951.3667, 951.36646)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Nave:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2503, -149.00002)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Nave:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.8464738]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Nave:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.2784438, 0.2784438)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Nave:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0.05882353, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera2DAnimacao:zoom")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.6, 0.6)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera2DAnimacao:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2048, -230)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Nave/SubViewport2/NaveNova:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-94.621605, 2.6411223, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Nave/SubViewport2/NaveNova:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Nave/SubViewport2/Camera3D:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-91.31214, 7.634835, -7.017886)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Player:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-818, -203)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Player:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Player:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("PuzlePassaros/StaticBody2D2:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("PuzlePassaros/StaticBody2D:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(844, 1026.9999)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("PuzlePassaros/StaticBody2D2/AnimatedSprite2D2:animation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Cantando"]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("PuzlePassaros/StaticBody2D/AnimatedSprite2D2:animation")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Cantando"]
+}
+
+[sub_resource type="Animation" id="Animation_y87pw"]
+resource_name = "Saida"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Nave/SubViewport2/NaveNova:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-94.621605, 2.6411223, 0), Vector3(-94.621605, 2.6411223, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Nave/SubViewport2/NaveNova:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.76, 1.9866667, 3.02, 4.02, 4.166667, 4.2666664, 4.366667, 4.4366665, 4.5266666, 4.616667, 4.7166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0.432468, 0, 0), Vector3(0.978845, 0, 0), Vector3(1.5577077, 0, 0), Vector3(1.5577079, 0.31840464, 0), Vector3(1.5577079, 0.81792194, 0), Vector3(1.5577079, 1.2349644, -3.2723841e-09), Vector3(1.5577079, 1.5552574, -3.686393e-08), Vector3(1.5577079, 1.9204648, -3.686393e-08), Vector3(1.5577079, 2.5331109, -1.24860895e-08), Vector3(1.5577079, 2.809858, 5.738283e-08)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Nave/SubViewport2/Camera3D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-91.31214, 7.634835, -7.017886), Vector3(-91.31214, 7.634835, -7.017886)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Nave:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.76, 4.02, 4.9866667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-1015.0001, -161.99998), Vector2(-1015.0001, -161.99998), Vector2(113, -274.99994), Vector2(-4027, -1039.0001)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Nave:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.76),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [55.510197, 55.510197]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera2DAnimacao:zoom")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.76),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2, 2), Vector2(1.3, 1.3)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera2DAnimacao:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.76, 4.0166664, 4.6066666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-815, -208), Vector2(-810.99994, -279), Vector2(-701, -255), Vector2(398, -350), Vector2(-2084, -820)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Player:position")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.34, 0.67),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-818, -203), Vector2(-811, -280), Vector2(-702, -284)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Player:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.67),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 62.83185307179586]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Player:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.69),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qkbjd"]
+_data = {
+&"PassarosResolvidos": SubResource("Animation_v6h53"),
+&"QuedaInicial": SubResource("Animation_7joah"),
+&"RESET": SubResource("Animation_62s3s"),
+&"Saida": SubResource("Animation_y87pw")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ungyi"]
+radius = 92.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k41lo"]
+size = Vector2(71.11307, 103.31366)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gr5nl"]
+atlas = ExtResource("37_dc18w")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky7t7"]
+atlas = ExtResource("37_dc18w")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11lh1"]
+atlas = ExtResource("37_dc18w")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncxux"]
+atlas = ExtResource("37_dc18w")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ungyi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gr5nl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ky7t7")
+}],
+"loop": 1,
+"name": &"Cantando",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11lh1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncxux")
+}],
+"loop": 1,
+"name": &"Voando",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5vhui"]
+
+[sub_resource type="Resource" id="Resource_1ouv5"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("11_qabof")
+texto = "MUITO OBRIGADO"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_pytih"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("11_qabof")
+texto = "mas aqueles pasáros são uns amores"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_urt3e"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("11_qabof")
+texto = "duvido que fariam algo comigo"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_6g5km"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("11_qabof")
+texto = "bem eu acho que você deveria usar oque aprendeu hoje, em toda sua vida
+"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0usb0"]
+radius = 46.690422
+
+[sub_resource type="Resource" id="Resource_am0fo"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("11_qabof")
+texto = "SOCORRO!!!!!!"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_pfd1l"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("11_qabof")
+texto = "ME AJUDA POR FAVOR!!"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_0usb0"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("11_qabof")
+texto = "eu vim visitar meus amigos passáros, mas acabei deixando minha arpa cair."
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_v6h53"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("11_qabof")
+texto = "e to preso aqui."
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_ij4du"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("11_qabof")
+texto = "toca a musica deles por  favor "
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tu8j1"]
+radius = 153.57413
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pfd1l"]
+radius = 30.0
 
 [node name="main" type="Node2D" unique_id=522489995]
+script = ExtResource("1_g1ftk")
 
 [node name="quinoyd" parent="." unique_id=1744073481 instance=ExtResource("21_xnaut")]
+position = Vector2(349, -194)
 
 [node name="musica_ambiente" type="AudioStreamPlayer2D" parent="." unique_id=1750106189]
 stream = ExtResource("1_qfvoi")
 volume_db = -5.0
-bus = &"Musica"
 script = ExtResource("2_bpkxn")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=687282447 groups=["ui"]]
@@ -159,10 +850,10 @@ size_flags_vertical = 3
 [node name="ceu" type="ColorRect" parent="." unique_id=583502706]
 z_index = -12
 z_as_relative = false
-offset_left = -4356.0
-offset_top = -2160.0
-offset_right = 4657.417
-offset_bottom = 3396.0
+offset_left = -4312.0
+offset_top = -2157.0
+offset_right = 4701.417
+offset_bottom = 3399.0
 color = Color(0.9994791, 0.6009047, 0.3784448, 1)
 
 [node name="cor_ambiente" type="CanvasModulate" parent="." unique_id=2051599869]
@@ -171,11 +862,11 @@ color = Color(0.7543648, 0.6334469, 0.7568533, 1)
 [node name="luzes" type="Node" parent="." unique_id=614318273]
 
 [node name="luz_ambiente" type="PointLight2D" parent="luzes" unique_id=1799286594]
-position = Vector2(42, -55)
+position = Vector2(1.0000153, 401.00003)
 rotation = -0.005727444
 scale = Vector2(17.869627, 17.869627)
-color = Color(1, 0, 1, 1)
-energy = 1.2
+color = Color(0.8117647, 0.5686275, 0.22352941, 1)
+energy = 0.88
 texture = ExtResource("21_cdns1")
 
 [node name="luz_janela_casa" type="PointLight2D" parent="luzes" unique_id=1776960154]
@@ -191,42 +882,171 @@ occluder = SubResource("OccluderPolygon2D_pi0el")
 position = Vector2(-852, 1081)
 rotation = -2.3422318
 
+[node name="3DCoisasNaFrente" type="Node2D" parent="." unique_id=1452334153]
+z_index = 4
+position = Vector2(-11, 44)
+
+[node name="SubViewportContainer6" type="SubViewportContainer" parent="3DCoisasNaFrente" unique_id=1329253516]
+offset_left = 736.99994
+offset_top = -397.0
+offset_right = 1688.3667
+offset_bottom = 554.36646
+rotation = 1.3418331
+scale = Vector2(0.2784438, 0.2784438)
+stretch = true
+stretch_shrink = 6
+mouse_target = true
+
+[node name="SubViewport2" type="SubViewport" parent="3DCoisasNaFrente/SubViewportContainer6" unique_id=334127525]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(158, 158)
+render_target_update_mode = 4
+
+[node name="CasaGrande" parent="3DCoisasNaFrente/SubViewportContainer6/SubViewport2" unique_id=1715526937 instance=ExtResource("22_xnaut")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.62652, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="3DCoisasNaFrente/SubViewportContainer6/SubViewport2/CasaGrande" unique_id=2111751024]
+transform = Transform3D(-0.9156611, 0.093440466, -0.39093953, -0.17376778, 0.7849993, 0.5946267, 0.36244947, 0.6124092, -0.7025564, -2.8959732, 7.634835, -6.400463)
+fov = 51.9
+
+[node name="SubViewportContainer4" type="SubViewportContainer" parent="3DCoisasNaFrente" unique_id=1144598416]
+offset_left = 1025.0
+offset_top = -58.0
+offset_right = 1537.0001
+offset_bottom = 454.0
+rotation = 1.3418331
+scale = Vector2(0.2784438, 0.2784438)
+stretch = true
+stretch_shrink = 6
+mouse_target = true
+
+[node name="SubViewport2" type="SubViewport" parent="3DCoisasNaFrente/SubViewportContainer4" unique_id=75608477]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(85, 85)
+render_target_update_mode = 4
+
+[node name="CasaSimples" parent="3DCoisasNaFrente/SubViewportContainer4/SubViewport2" unique_id=1593158747 instance=ExtResource("26_a0ts5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.919075, 0.44881582, 0)
+
+[node name="Camera3D" type="Camera3D" parent="3DCoisasNaFrente/SubViewportContainer4/SubViewport2/CasaSimples" unique_id=1729390217]
+transform = Transform3D(-0.9987898, 0.006987421, 0.048684258, 0.01993947, 0.96238846, 0.27094442, -0.044959966, 0.27158722, -0.9613631, 0.14351654, 2.6520238, -3.7685347)
+
+[node name="SubViewportContainer3" type="SubViewportContainer" parent="3DCoisasNaFrente" unique_id=771760886]
+offset_left = 771.99994
+offset_top = -423.00003
+offset_right = 1284.0
+offset_bottom = 88.99997
+rotation = 0.82478493
+scale = Vector2(0.2784438, 0.2784438)
+stretch = true
+stretch_shrink = 6
+mouse_target = true
+
+[node name="SubViewport2" type="SubViewport" parent="3DCoisasNaFrente/SubViewportContainer3" unique_id=698654819]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(85, 85)
+render_target_update_mode = 4
+
+[node name="CasaSimples" parent="3DCoisasNaFrente/SubViewportContainer3/SubViewport2" unique_id=1316225455 instance=ExtResource("26_a0ts5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.919075, 0.44881582, 0)
+
+[node name="Camera3D" type="Camera3D" parent="3DCoisasNaFrente/SubViewportContainer3/SubViewport2/CasaSimples" unique_id=1263954771]
+transform = Transform3D(-0.9987898, 0.006987421, 0.048684258, 0.01993947, 0.96238846, 0.27094442, -0.044959966, 0.27158722, -0.9613631, 0.14351654, 2.6520238, -3.7685347)
+
+[node name="SubViewportContainer5" type="SubViewportContainer" parent="3DCoisasNaFrente" unique_id=308015322]
+offset_left = 1045.0
+offset_top = 101.999985
+offset_right = 1557.0001
+offset_bottom = 614.0
+rotation = 1.3418331
+scale = Vector2(0.3402309, 0.3402309)
+stretch = true
+stretch_shrink = 6
+mouse_target = true
+
+[node name="SubViewport2" type="SubViewport" parent="3DCoisasNaFrente/SubViewportContainer5" unique_id=1188242500]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(85, 85)
+render_target_update_mode = 4
+
+[node name="CasaSimples" parent="3DCoisasNaFrente/SubViewportContainer5/SubViewport2" unique_id=494243683 instance=ExtResource("26_a0ts5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.749767, 0.44881582, 6.244994)
+
+[node name="Camera3D" type="Camera3D" parent="3DCoisasNaFrente/SubViewportContainer5/SubViewport2/CasaSimples" unique_id=1241705926]
+transform = Transform3D(-0.8819698, 0.14456542, -0.44858682, 0.01993947, 0.96238846, 0.27094442, 0.47088397, 0.23002018, -0.85168016, -2.4291973, 3.089192, -3.7685347)
+
 [node name="Player" parent="." unique_id=440483443 instance=ExtResource("2_h2r2o")]
-position = Vector2(-668, 1225)
+position = Vector2(-818, -203)
 
 [node name="quinoyds" type="Node2D" parent="." unique_id=23979728]
+
+[node name="Quinoyd_anciao" type="Sprite2D" parent="quinoyds" unique_id=2117479207]
+z_index = 2
+position = Vector2(1013, 352)
+scale = Vector2(1.1170837, 1.1170837)
+texture = ExtResource("22_7joah")
+flip_h = true
+
+[node name="GravityRotationComponentObjects" parent="quinoyds/Quinoyd_anciao" unique_id=1578293205 instance=ExtResource("30_1ihq3")]
+scale = Vector2(1.88, 1.88)
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
+[node name="area_dialogo" parent="quinoyds/Quinoyd_anciao" unique_id=451912011 instance=ExtResource("6_pitpt")]
+position = Vector2(9.847059, 1.7903757)
+scale = Vector2(1.8799999, 1.8799999)
+ativar_instantaneamente = false
+ativar_one_shot = false
+dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_yntwl")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/Quinoyd_anciao/area_dialogo" unique_id=1880279965]
+position = Vector2(-4.7616386, 0)
+shape = SubResource("CircleShape2D_k41lo")
 
 [node name="perto_aterrisagem" type="Node2D" parent="quinoyds" unique_id=1187983488]
 
 [node name="quinoyd_antigo" type="Sprite2D" parent="quinoyds/perto_aterrisagem" unique_id=1290611076]
-position = Vector2(-635, -397)
+position = Vector2(663, -370.00003)
 rotation = -0.76009536
 texture = ExtResource("5_h2r2o")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="quinoyds/perto_aterrisagem/quinoyd_antigo" unique_id=1965227920]
 libraries/ = SubResource("AnimationLibrary_5f6nu")
 
+[node name="GravityRotationComponentObjects" parent="quinoyds/perto_aterrisagem/quinoyd_antigo" unique_id=374240960 instance=ExtResource("30_1ihq3")]
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
 [node name="area_dialogo" parent="quinoyds/perto_aterrisagem" unique_id=1334098430 instance=ExtResource("6_pitpt")]
-position = Vector2(977, 560.99994)
+position = Vector2(2275, 582)
 scale = Vector2(0.99999994, 0.99999994)
 dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_ocy8p"), SubResource("Resource_a0ts5"), SubResource("Resource_asx2g")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/perto_aterrisagem/area_dialogo" unique_id=85451978]
-position = Vector2(-1610.9998, -956.99994)
+position = Vector2(-1611.0002, -951.00006)
 rotation = 2.4836035
 scale = Vector2(0.07086741, 0.07704576)
 shape = SubResource("CircleShape2D_fu62x")
 debug_color = Color(0.7791123, 0.42960393, 0.24263477, 0.41960785)
 
 [node name="quinoyd_antigo2" type="Sprite2D" parent="quinoyds/perto_aterrisagem" unique_id=1738981938]
-position = Vector2(-437.84543, -519.8454)
+position = Vector2(819.00006, -203.00006)
 rotation = -0.76009536
 texture = ExtResource("5_h2r2o")
+
+[node name="GravityRotationComponentObjects" parent="quinoyds/perto_aterrisagem/quinoyd_antigo2" unique_id=1100690132 instance=ExtResource("30_1ihq3")]
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="quinoyds/perto_aterrisagem/quinoyd_antigo2" unique_id=457360064]
 libraries/ = SubResource("AnimationLibrary_5f6nu")
 
 [node name="area_dialogo2" parent="quinoyds/perto_aterrisagem" unique_id=843434367 instance=ExtResource("6_pitpt")]
+position = Vector2(1260, 316)
 dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_d58d7"), SubResource("Resource_1tpdm")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/perto_aterrisagem/area_dialogo2" unique_id=729318403]
@@ -235,41 +1055,59 @@ shape = SubResource("CircleShape2D_4ptcv")
 debug_color = Color(0.90165967, 0.31050876, 0, 0.41960785)
 
 [node name="Casa1" parent="." unique_id=2038346081 instance=ExtResource("15_qabof")]
+visible = false
 position = Vector2(928, -111)
 rotation = 1.0524335
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1218180735]
-offset_left = 977.0
-offset_top = -250.0
-offset_right = 1489.0
-offset_bottom = 262.0
-rotation = 1.0253506
+anchors_preset = -1
+offset_left = 970.0
+offset_top = -251.0
+offset_right = 1482.0
+offset_bottom = 261.0
+rotation = 1.0257858
 scale = Vector2(0.40657356, 0.40657356)
-stretch_shrink = 3
+stretch = true
+stretch_shrink = 6
+mouse_target = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1075015012]
 transparent_bg = true
 handle_input_locally = false
+size = Vector2i(85, 85)
 render_target_update_mode = 4
 
-[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1523595115]
-transform = Transform3D(-0.9998924, -2.8337258e-10, 0.0146697825, -0.004834405, 0.94413865, -0.32951304, -0.013850308, -0.32954848, -0.9440371, 0.30680883, 0.23479629, -5.7492733)
+[node name="Casamedia2" parent="SubViewportContainer/SubViewport" unique_id=1193433261 instance=ExtResource("23_bpkxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.697323, 0.43661058, -0.04173088)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Casamedia2" unique_id=1523595115]
+transform = Transform3D(-0.99330544, 0.033498168, 0.1105539, -0.004834403, 0.94413865, -0.32951307, -0.11541629, -0.32784158, -0.9376561, 1.4277267, -0.2018143, -5.7075424)
 fov = 60.835434
 
-[node name="CasaGrande" parent="SubViewportContainer/SubViewport" unique_id=1081651192 instance=ExtResource("22_xnaut")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17930603, 0.37526703, 0)
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="." unique_id=1481802169]
+anchors_preset = -1
+offset_left = 1134.0001
+offset_top = 87.000015
+offset_right = 1646.0001
+offset_bottom = 599.0
+rotation = 1.38054
+scale = Vector2(0.40657356, 0.40657356)
+stretch = true
+stretch_shrink = 6
+mouse_target = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=1326896759]
-environment = SubResource("Environment_k41lo")
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer2" unique_id=914000658]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(85, 85)
+render_target_update_mode = 4
 
-[node name="AreaLight3D" type="AreaLight3D" parent="SubViewportContainer/SubViewport" unique_id=1883843973]
-transform = Transform3D(0.99831086, -0.058099683, 0, 0.05673907, 0.97493166, -0.2151486, 0.012500066, 0.21478516, 0.97658134, -0.13965154, 2.0453997, 3.9035215)
-light_color = Color(0.99750775, 0.80524164, 0.7654049, 1)
-light_energy = 1.63
-light_size = 1.0
-area_range = 12.171
-area_attenuation = 1.214
-area_normalize_energy = false
+[node name="CasaGrande" parent="SubViewportContainer2/SubViewport" unique_id=591787092 instance=ExtResource("22_xnaut")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.40177, 0.37526703, 0)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer2/SubViewport/CasaGrande" unique_id=1133579423]
+transform = Transform3D(-0.99330544, 0.033498168, 0.1105539, -0.004834403, 0.94413865, -0.32951307, -0.11541629, -0.32784158, -0.9376561, 1.3261708, -0.14047074, -5.7492733)
+fov = 60.835434
 
 [node name="planeta_roxo" parent="." unique_id=1866348177 instance=ExtResource("3_pitpt")]
 position = Vector2(-1, 399)
@@ -474,6 +1312,8 @@ rotation = 1.7941985
 texture = ExtResource("16_0ys5k")
 
 [node name="arvore25" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=33038600]
+position = Vector2(-114, -6)
+scale = Vector2(0.9985794, 0.9982974)
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore25" unique_id=416477110]
 position = Vector2(957, 799.99994)
@@ -546,6 +1386,7 @@ rotation = -0.17802358
 texture = ExtResource("16_5bydj")
 
 [node name="casas" type="Node2D" parent="coisas_na_frente" unique_id=1805167566]
+visible = false
 
 [node name="CasaFrente" type="StaticBody2D" parent="coisas_na_frente/casas" unique_id=1629633488]
 
@@ -556,6 +1397,7 @@ scale = Vector2(1.2261153, 1.2261153)
 texture = ExtResource("20_x1j5q")
 
 [node name="CasaFrente2" type="StaticBody2D" parent="coisas_na_frente/casas" unique_id=1698013656]
+visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/casas/CasaFrente2" unique_id=1304357399]
 position = Vector2(766.99994, -275)
@@ -566,40 +1408,325 @@ texture = ExtResource("20_x1j5q")
 [node name="quinoyd_novo" parent="." unique_id=203018986 instance=ExtResource("21_xnaut")]
 position = Vector2(-841, -187)
 
-[node name="SubViewportContainer2" type="SubViewportContainer" parent="." unique_id=846365619]
-offset_left = 848.00006
-offset_top = -252.00003
-offset_right = 1360.0
-offset_bottom = 259.99997
+[node name="3Dcoisas" type="Node2D" parent="." unique_id=542814925]
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="3Dcoisas" unique_id=846365619]
+offset_left = 816.00006
+offset_top = -220.0
+offset_right = 1328.0
+offset_bottom = 292.0
 rotation = 1.0253506
 scale = Vector2(0.40657356, 0.40657356)
+stretch = true
+stretch_shrink = 5
+mouse_target = true
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer2" unique_id=1510024704]
+[node name="SubViewport" type="SubViewport" parent="3Dcoisas/SubViewportContainer2" unique_id=1510024704]
 transparent_bg = true
 handle_input_locally = false
+size = Vector2i(102, 102)
 render_target_update_mode = 4
 
-[node name="Casamedia" parent="SubViewportContainer2/SubViewport" unique_id=1193433261 instance=ExtResource("23_bpkxn")]
+[node name="Casamedia2" parent="3Dcoisas/SubViewportContainer2/SubViewport" unique_id=495224312 instance=ExtResource("23_bpkxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.022308, 0.43661058, -0.04173088)
+
+[node name="Casamedia" parent="3Dcoisas/SubViewportContainer2/SubViewport" unique_id=1230033626 instance=ExtResource("23_bpkxn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.193153, 0.41460896, 0)
 
-[node name="Camera3D" type="Camera3D" parent="SubViewportContainer2/SubViewport" unique_id=1627708397]
-transform = Transform3D(-0.9998924, -1.2405573e-09, 0.014669783, 0.0049406616, 0.94157916, 0.3367556, -0.013812763, 0.33679184, -0.94147784, 15.758244, 3.8948739, -5.7613535)
-fov = 60.835434
+[node name="Camera3D" type="Camera3D" parent="3Dcoisas/SubViewportContainer2/SubViewport" unique_id=1627708397]
+transform = Transform3D(-0.9998924, 6.490418e-10, 0.014669783, 0.009114233, 0.7835784, 0.62122613, -0.011494924, 0.62129295, -0.78349406, 15.758244, 5.6152782, -5.2462835)
+fov = 49.5
 
-[node name="AreaLight3D" type="AreaLight3D" parent="SubViewportContainer2/SubViewport" unique_id=2117416046]
-transform = Transform3D(0.99831086, -0.058099683, -1.6037771e-09, 0.056084387, 0.9636825, -0.26109517, 0.01516955, 0.26065412, 0.9653131, 15.600424, -0.17609406, 4.907516)
-light_color = Color(0.99750775, 0.80524164, 0.7654049, 1)
-light_energy = 1.63
-light_size = 1.0
-area_range = 12.171
-area_attenuation = 1.214
-area_normalize_energy = false
+[node name="SubViewportContainer3" type="SubViewportContainer" parent="3Dcoisas" unique_id=1535993608]
+offset_left = 845.00006
+offset_top = -15.999947
+offset_right = 1357.0
+offset_bottom = 496.00006
+rotation = 1.0253506
+scale = Vector2(0.40657356, 0.40657356)
+stretch = true
+stretch_shrink = 5
+mouse_target = true
 
-[node name="SubViewportContainer3" type="SubViewportContainer" parent="." unique_id=771760886]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="SubViewport2" type="SubViewport" parent="SubViewportContainer3" unique_id=698654819]
+[node name="SubViewport" type="SubViewport" parent="3Dcoisas/SubViewportContainer3" unique_id=164225793]
 transparent_bg = true
 handle_input_locally = false
+size = Vector2i(102, 102)
 render_target_update_mode = 4
+
+[node name="Casamedia2" parent="3Dcoisas/SubViewportContainer3/SubViewport" unique_id=1066089089 instance=ExtResource("23_bpkxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2687945, 0.43661058, -0.04173088)
+
+[node name="Camera3D" type="Camera3D" parent="3Dcoisas/SubViewportContainer3/SubViewport/Casamedia2" unique_id=1159752845]
+transform = Transform3D(-0.9209927, 0.24854906, -0.2999931, 0.009114253, 0.78357846, 0.621226, 0.38947326, 0.56941044, -0.72393537, -2.1997824, 5.1786675, -5.2045527)
+fov = 49.5
+
+[node name="SubViewportContainer4" type="SubViewportContainer" parent="3Dcoisas" unique_id=64050245]
+offset_left = 983.99994
+offset_top = 319.99997
+offset_right = 1495.9998
+offset_bottom = 831.99994
+rotation = 1.843855
+scale = Vector2(0.40657356, 0.40657356)
+stretch = true
+stretch_shrink = 5
+mouse_target = true
+
+[node name="SubViewport" type="SubViewport" parent="3Dcoisas/SubViewportContainer4" unique_id=1128331233]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(102, 102)
+render_target_update_mode = 4
+
+[node name="Casamedia2" parent="3Dcoisas/SubViewportContainer4/SubViewport" unique_id=231484208 instance=ExtResource("23_bpkxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2687945, 0.43661058, -0.04173088)
+visible = false
+
+[node name="Camera3D" type="Camera3D" parent="3Dcoisas/SubViewportContainer4/SubViewport/Casamedia2" unique_id=408312186]
+transform = Transform3D(-0.9209927, 0.24854906, -0.2999931, 0.009114253, 0.78357846, 0.621226, 0.38947326, 0.56941044, -0.72393537, -2.1997824, 5.1786675, -5.2045527)
+fov = 49.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="3Dcoisas" unique_id=823398807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.502412, 0, 0)
+light_color = Color(0.9371822, 0.79502577, 0.56775826, 1)
+light_energy = 0.335
+light_angular_distance = 51.68
+light_specular = 1.95
+shadow_enabled = true
+
+[node name="Quinoyd" type="Sprite2D" parent="." unique_id=1819077385]
+position = Vector2(651, -274.99994)
+rotation = 0.90598714
+texture = ExtResource("5_h2r2o")
+
+[node name="GravityRotationComponentObjects" parent="Quinoyd" unique_id=460084668 instance=ExtResource("30_1ihq3")]
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
+[node name="Quinoyd3" type="Sprite2D" parent="." unique_id=565008631]
+position = Vector2(931, 156)
+rotation = 1.1948905
+texture = ExtResource("5_h2r2o")
+
+[node name="GravityRotationComponentObjects" parent="Quinoyd3" unique_id=1192806300 instance=ExtResource("30_1ihq3")]
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
+[node name="Quinoyd2" type="Sprite2D" parent="." unique_id=1257381515]
+position = Vector2(872, -32.99997)
+rotation = 0.84854305
+texture = ExtResource("5_h2r2o")
+
+[node name="GravityRotationComponentObjects" parent="Quinoyd2" unique_id=24249853 instance=ExtResource("30_1ihq3")]
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2136262109]
+libraries/ = SubResource("AnimationLibrary_qkbjd")
+
+[node name="Camera2DAnimacao" type="Camera2D" parent="." unique_id=1562011559]
+position = Vector2(-2048, -230)
+scale = Vector2(501.0695, -2.0324104)
+zoom = Vector2(0.6, 0.6)
+
+[node name="Nave" type="SubViewportContainer" parent="." unique_id=789691979]
+modulate = Color(1, 0, 0.05882353, 1)
+z_index = 3
+offset_left = -2503.0
+offset_top = -149.00002
+offset_right = -1551.6333
+offset_bottom = 802.36646
+rotation = -0.8464738
+scale = Vector2(0.2784438, 0.2784438)
+stretch = true
+stretch_shrink = 6
+mouse_target = true
+script = ExtResource("31_qkbjd")
+
+[node name="SubViewport2" type="SubViewport" parent="Nave" unique_id=1949304075]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(158, 158)
+render_target_update_mode = 4
+
+[node name="NaveNova" parent="Nave/SubViewport2" unique_id=550465033 instance=ExtResource("11_1ihq3")]
+transform = Transform3D(1.0000002, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -94.621605, 2.6411223, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Nave/SubViewport2" unique_id=824578638]
+transform = Transform3D(-0.7793025, -0.51979446, 0.35000214, -0.34417573, 0.82178146, 0.45411274, -0.52367055, 0.23342894, -0.81931686, -91.31214, 7.634835, -7.017886)
+fov = 51.9
+
+[node name="area_interacao" parent="Nave" unique_id=591702249 instance=ExtResource("32_62s3s")]
+position = Vector2(521.78906, 319.3629)
+rotation = 1.0384711
+scale = Vector2(2.5, 2.5)
+action_name = "concertar_nave"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nave/area_interacao" unique_id=1654666958]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_ungyi")
+
+[node name="GravityRotationComponentObjects" parent="Nave/area_interacao" unique_id=906523822 instance=ExtResource("30_1ihq3")]
+position = Vector2(-1, -1)
+scale = Vector2(1.88, 1.88)
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
+[node name="PuzlePassaros" type="Node2D" parent="." unique_id=1570717464]
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="PuzlePassaros" unique_id=915756446]
+
+[node name="GravityRotationComponentObjects" parent="PuzlePassaros/StaticBody2D2" unique_id=982787030 instance=ExtResource("30_1ihq3")]
+position = Vector2(-393.20642, 2227.6548)
+rotation = -2.1195884
+scale = Vector2(1.8164616, 1.8164616)
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzlePassaros/StaticBody2D2" unique_id=1690755538]
+position = Vector2(929.56256, 877.56934)
+rotation = 2.0856416
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_k41lo")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="PuzlePassaros/StaticBody2D2" unique_id=1174839266]
+position = Vector2(932, 899)
+rotation = 2.0856416
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_ungyi")
+animation = &"Cantando"
+autoplay = "Cantando"
+frame_progress = 0.53920937
+flip_h = true
+
+[node name="Area2D" type="Area2D" parent="PuzlePassaros/StaticBody2D2" unique_id=880008622]
+position = Vector2(921, 903)
+collision_layer = 255
+collision_mask = 15
+script = ExtResource("38_ncxux")
+som_arpa = ExtResource("41_11lh1")
+inicios_5_ultimos = Array[float]([9.5, 8.33, 11.26])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzlePassaros/StaticBody2D2/Area2D" unique_id=461266056]
+position = Vector2(-6.999999, -30)
+scale = Vector2(19.075113, -17.573238)
+shape = SubResource("CircleShape2D_5vhui")
+
+[node name="Quinoyd2" type="Sprite2D" parent="PuzlePassaros" unique_id=1003322216]
+position = Vector2(859, 946)
+rotation = 2.0694842
+texture = ExtResource("5_h2r2o")
+
+[node name="GravityRotationComponentObjects" parent="PuzlePassaros/Quinoyd2" unique_id=721214293 instance=ExtResource("30_1ihq3")]
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
+[node name="area_dialogo2" parent="PuzlePassaros/Quinoyd2" unique_id=611410189 instance=ExtResource("6_pitpt")]
+dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_1ouv5"), SubResource("Resource_pytih"), SubResource("Resource_urt3e"), SubResource("Resource_6g5km"), null])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzlePassaros/Quinoyd2/area_dialogo2" unique_id=1154787659]
+shape = SubResource("CircleShape2D_0usb0")
+
+[node name="area_dialogo" parent="PuzlePassaros/Quinoyd2" unique_id=622465548 instance=ExtResource("6_pitpt")]
+position = Vector2(-76.18991, -41.630493)
+rotation = 0.016157437
+scale = Vector2(0.99999994, 0.99999994)
+dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_am0fo"), SubResource("Resource_pfd1l"), SubResource("Resource_0usb0"), SubResource("Resource_v6h53"), SubResource("Resource_ij4du")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzlePassaros/Quinoyd2/area_dialogo" unique_id=1284253374]
+position = Vector2(10.877899, 37.505615)
+scale = Vector2(1.2021554, 1.2021554)
+shape = SubResource("CircleShape2D_tu8j1")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="PuzlePassaros" unique_id=925304285]
+position = Vector2(844, 1026.9999)
+rotation = 2.3454964
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="GravityRotationComponentObjects" parent="PuzlePassaros/StaticBody2D" unique_id=1309841488 instance=ExtResource("30_1ihq3")]
+position = Vector2(1808.9519, 499.18854)
+rotation = 2.0779552
+scale = Vector2(1.8164616, 1.8164616)
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzlePassaros/StaticBody2D" unique_id=376755531]
+position = Vector2(-17.452393, 12.674072)
+shape = SubResource("RectangleShape2D_k41lo")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="PuzlePassaros/StaticBody2D" unique_id=1029285723]
+position = Vector2(-11.282733, -2.9493809)
+rotation = -0.14039901
+scale = Vector2(0.9999999, 0.9999999)
+sprite_frames = SubResource("SpriteFrames_ungyi")
+animation = &"Cantando"
+autoplay = "Cantando"
+frame_progress = 0.53920937
+
+[node name="arpa" type="StaticBody2D" parent="PuzlePassaros" unique_id=460429182]
+position = Vector2(918, 802)
+script = ExtResource("39_11lh1")
+
+[node name="spr_arpa" type="Sprite2D" parent="PuzlePassaros/arpa" unique_id=911258009]
+scale = Vector2(0.16887616, 0.16887616)
+texture = ExtResource("38_ky7t7")
+
+[node name="area_interacao" parent="PuzlePassaros/arpa" unique_id=1918588086 instance=ExtResource("32_62s3s")]
+action_name = "arpa_musica"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzlePassaros/arpa/area_interacao" unique_id=1307114509]
+shape = SubResource("CircleShape2D_pfd1l")
+
+[node name="GravityRotationComponentObjects" parent="PuzlePassaros/arpa" unique_id=718209569 instance=ExtResource("30_1ihq3")]
+position = Vector2(-1677, -1646.0001)
+rotation = 0.21822163
+scale = Vector2(3.2995322, 3.2995322)
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="PuzlePassaros/arpa" unique_id=126137064]
+layer = 10
+
+[node name="arpa_grande" type="Sprite2D" parent="PuzlePassaros/arpa/CanvasLayer" unique_id=931085584]
+visible = false
+position = Vector2(918, 802)
+scale = Vector2(5.0287027, 5.0287027)
+texture = ExtResource("38_ky7t7")
+script = ExtResource("40_v6h53")
+som_arpa = ExtResource("41_11lh1")
+inicios_5_ultimos = Array[float]([7.42, 8.3, 9.5, 10.41, 11.28])
+
+[node name="5" type="Button" parent="PuzlePassaros/arpa/CanvasLayer/arpa_grande" unique_id=17494462]
+offset_left = 29.232193
+offset_top = -38.379677
+offset_right = 37.232193
+offset_bottom = -30.379677
+scale = Vector2(-0.75853, 10.212608)
+
+[node name="4" type="Button" parent="PuzlePassaros/arpa/CanvasLayer/arpa_grande" unique_id=1857739328]
+offset_left = 13.920105
+offset_top = -37.981956
+offset_right = 21.920105
+offset_bottom = -29.981956
+scale = Vector2(-0.75853, 10.212608)
+
+[node name="3" type="Button" parent="PuzlePassaros/arpa/CanvasLayer/arpa_grande" unique_id=405289674]
+offset_left = 1.1931458
+offset_top = -37.783104
+offset_right = 9.193146
+offset_bottom = -29.783104
+scale = Vector2(-0.75853, 10.212608)
+
+[node name="2" type="Button" parent="PuzlePassaros/arpa/CanvasLayer/arpa_grande" unique_id=1486750996]
+offset_left = -10.738359
+offset_top = -36.788807
+offset_right = -2.7383595
+offset_bottom = -28.788807
+scale = Vector2(-0.75853, 10.212608)
+
+[node name="1" type="Button" parent="PuzlePassaros/arpa/CanvasLayer/arpa_grande" unique_id=1422511337]
+offset_left = -25.453886
+offset_top = -36.788815
+offset_right = -17.453886
+offset_bottom = -28.788815
+scale = Vector2(-0.75853, 10.212608)

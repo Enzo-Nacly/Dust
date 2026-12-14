@@ -4,3 +4,5 @@
 
 [node name="GravityRotationComponentObjects" type="Node2D" unique_id=374240960]
 script = ExtResource("1_v17mp")
+velocidade_giro = null
+offset_angulo_graus = null

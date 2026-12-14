@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+
 @onready var cutscenes: AnimationPlayer = $"../AnimationPlayer"
 @onready var NaviCuts: Node3D = $"../NaveNovaCutscene"
 @onready var camera: Camera3D = $Camera3D
@@ -14,7 +15,7 @@ func _ready() -> void:
 	distancia_inicial = camera.global_position - global_position
 
 func _process(delta: float) -> void:
-	camera.global_position = global_position + distancia_inicial
+	camera.global_position = global_position + distancia_inicial 
 
 func _physics_process(delta: float) -> void:
 	if morrendo:
@@ -26,7 +27,7 @@ func _physics_process(delta: float) -> void:
 		SPEED = 0.0
 		
 	velocity = -transform.basis.z * SPEED
-
+	
 	if Input.is_action_pressed("ui_right"):
 		rotate_object_local(Vector3.BACK, -1.0 * delta)
 	if Input.is_action_pressed("ui_left"):
@@ -47,15 +48,17 @@ func _physics_process(delta: float) -> void:
 		if objeto == null:
 			continue
 			
+		
 		if objeto is StaticBody3D and objeto != ultimo_meteoro:
 			ultimo_meteoro = objeto
 			batidas += 1
 			print("Bateu! Total: ", batidas)
 			
-			if batidas >= 3:
+			if batidas >= 10:
 				morrendo = true
 				iniciar_morte()
 				break
+		ultimo_meteoro.queue_free()
 
 func iniciar_morte() -> void:
 	visible = false

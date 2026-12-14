@@ -16,9 +16,10 @@ func _ready() -> void:
 		player = node
 
 func _process(_delta: float) -> void:
-	if !player:
-		for node in get_tree().get_nodes_in_group("player"):
-			player = node 
+	if !player or not Gerenciador_Jogo.pode_mover: 
+		if !player:
+			for node in get_tree().get_nodes_in_group("player"):
+				player = node
 		return
 	
 	if !ativar_instantaneamente and player_dentro:
@@ -31,18 +32,30 @@ func _process(_delta: float) -> void:
 			player_dentro = false
 
 func _ativar_dialogo() -> void:
-	Gerenciador_Jogo.pode_mover = false
-	
-	var sistema_dialogo = sistema_dialogo_preload.instantiate()
+	if not Gerenciador_Jogo.pode_mover:
+		return
 	
 	var ui: CanvasLayer = _pegar_camada_interface()
 	if ui == null:
 		printerr("Camada de interface, UI, não foi encontrada!!!")
 		return
+	
+	Gerenciador_Jogo.pode_mover = false
+	
+	var sistema_dialogo = sistema_dialogo_preload.instantiate()
+	sistema_dialogo.dialogo = dialogo.duplicate()
 	ui.add_child(sistema_dialogo)
-	sistema_dialogo.dialogo = dialogo
 	
 	ativou_ja = true
+
+	# 1º: Passa a cópia do diálogo ANTES de adicionar na árvore!
+	sistema_dialogo.dialogo = dialogo.duplicate()
+	
+	# 2º: Só agora chama add_child (assim o _ready() já recebe a lista duplicada)
+	ui.add_child(sistema_dialogo)
+	
+	ativou_ja = true
+
 
 func _pegar_camada_interface() -> CanvasLayer:
 	return get_tree().get_first_node_in_group("ui") as CanvasLayer

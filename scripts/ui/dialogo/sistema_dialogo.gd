@@ -15,6 +15,7 @@ var player_node: Player
 
 
 func _ready() -> void:
+	dialogo = dialogo.duplicate()
 	self.visible = false
 	$HBoxContainer/VBoxContainer/recipiente_botoes.visible = false
 	
@@ -23,12 +24,14 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if item_dialogo_atual == dialogo.size():
+	if item_dialogo_atual >= dialogo.size():
 		if !player_node:
 			for node in get_tree().get_nodes_in_group("player"):
 				player_node = node
 			return
 		
+		set_process(false)
+		await get_tree().process_frame 
 		Gerenciador_Jogo.pode_mover = true
 		queue_free()
 		return
@@ -54,10 +57,36 @@ func _process(_delta: float) -> void:
 			self.visible = true
 			_texto_dialogo(item)
 		
+		elif item is CondicaoItemDialogo:
+			_condicao_item_resource(item)
+		
 		else:
 			printerr("Você adicionou a classe que não podia (DialogoExport)!!")
 			item_dialogo_atual += 1
 			proximo_item = true
+
+
+func _condicao_item_resource(item: CondicaoItemDialogo) -> void:
+	var tem_o_item: bool = false
+	
+	if item.item_necessario != null and Gerenciador_Inventario.inventario != null:
+		if item.precisar_estar_selecionado:
+			tem_o_item = (Gerenciador_Inventario.item_selecionado_atual == item.item_necessario)
+		else:
+			tem_o_item = (item.item_necessario in Gerenciador_Inventario.inventario.itens)
+	
+	var ramo_escolhido: Array[DialogoExport] = item.dialogo_se_possuir if tem_o_item else item.dialogo_se_nao_possuir
+	
+	# Insere os diálogos do ramo escolhido logo após o item atual na fila
+	for i in range(ramo_escolhido.size()):
+		dialogo.insert(item_dialogo_atual + 1 + i, ramo_escolhido[i])
+	
+	item_dialogo_atual += 1
+	proximo_item = true
+
+
+
+
 
 func _obter_node_alvo(dados: FuncaoDialogo) -> Node:
 	if dados.nome_autoload != "":
@@ -252,6 +281,7 @@ func _texto_dialogo(item: TextoDialogo) -> void:
 			if Input.is_action_just_pressed("interact"):
 				item_dialogo_atual += 1
 				proximo_item = true
+				break
 
 
 func _texto_sem_colchetes(texto: String) -> String:
