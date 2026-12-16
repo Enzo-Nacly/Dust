@@ -4,12 +4,17 @@
 [ext_resource type="AudioStream" uid="uid://dv0y5jqon8wga" path="res://assets/sonoro/musica/planeta_roxo/ambiente.wav" id="1_qfvoi"]
 [ext_resource type="Script" uid="uid://b77e64cx0tirm" path="res://scripts/musica_ambiente.gd" id="2_bpkxn"]
 [ext_resource type="PackedScene" uid="uid://ux0228ttqf7j" path="res://cenas/entidades/player.tscn" id="2_h2r2o"]
+[ext_resource type="Script" uid="uid://bxbucxctn7aaj" path="res://cenas/jogo/passaros_cutscnes.gd" id="2_j2o2p"]
 [ext_resource type="PackedScene" uid="uid://dhqkejaqlrrec" path="res://cenas/objetos/Planeta1/Caverna.tscn" id="2_x1j5q"]
+[ext_resource type="Texture2D" uid="uid://w37oa2m6dthh" path="res://assets/sprites/Planeta1/decoracoes/passarosdec.png" id="3_faqbu"]
 [ext_resource type="PackedScene" uid="uid://ckratrq8jvnm8" path="res://cenas/planetas/planeta_roxo.tscn" id="3_pitpt"]
+[ext_resource type="Animation" uid="uid://dnin2gscrk2ab" path="res://assets/sprites/animacoes/passaros voando.res" id="4_xacd2"]
+[ext_resource type="Animation" uid="uid://c7uelvpynwmkl" path="res://assets/sprites/animacoes/passarosDec.tres" id="5_62sqk"]
 [ext_resource type="PackedScene" uid="uid://pj4m7i7wbmm8" path="res://cenas/ui/inventario/ui_inventario.tscn" id="5_d58d7"]
 [ext_resource type="Texture2D" uid="uid://b8cv0h2duu03l" path="res://assets/sprites/entidades/quinoyds/quinoyd.png" id="5_h2r2o"]
 [ext_resource type="PackedScene" uid="uid://ddpbjdxd4p07n" path="res://cenas/componentes/area_dialogo.tscn" id="6_pitpt"]
 [ext_resource type="Script" uid="uid://cqpy6dko08c5i" path="res://scripts/resources/dialogo/resource_dialogo_export.gd" id="7_ahwvi"]
+[ext_resource type="Texture2D" uid="uid://1cjpasbgd2p" path="res://assets/sprites/Planeta1/decoracoes/pedrasdec.png" id="8_1ouv5"]
 [ext_resource type="Script" uid="uid://uaam2kd3rb80" path="res://scripts/resources/dialogo/resource_funcao_dialogo.gd" id="8_l7l8e"]
 [ext_resource type="PackedScene" uid="uid://d0vkpmadtf3hx" path="res://assets/3D/NaveNova.gltf" id="11_1ihq3"]
 [ext_resource type="Texture2D" uid="uid://duptog1g3ii20" path="res://assets/sprites/entidades/quinoyds/falando/padrao.png" id="11_qabof"]
@@ -33,7 +38,11 @@
 [ext_resource type="PackedScene" uid="uid://imoc6uupegq6" path="res://assets/3D/Casamedia.gltf" id="23_bpkxn"]
 [ext_resource type="PackedScene" uid="uid://dpv2crtxxge4f" path="res://cenas/ui/ponteiro_mouse.tscn" id="23_qfvoi"]
 [ext_resource type="PackedScene" uid="uid://djw8xcko7dubo" path="res://assets/3D/CasaSimples.gltf" id="26_a0ts5"]
+[ext_resource type="Script" uid="uid://cw4wljefn5n1m" path="res://scripts/resources/dialogo/resource_escolha_dialogo.gd" id="27_3flmv"]
+[ext_resource type="Texture2D" uid="uid://d7oy5nvtq810" path="res://assets/sprites/entidades/quinoyds/falando/piscando.png" id="29_b2rxn"]
 [ext_resource type="PackedScene" uid="uid://ducm57nikiwij" path="res://cenas/componentes/gravity_rotation_component_objects.tscn" id="30_1ihq3"]
+[ext_resource type="Animation" uid="uid://y2pklrac38v4" path="res://assets/sprites/animacoes/QuinoydsBrincando.tres" id="30_62sqk"]
+[ext_resource type="Script" uid="uid://cn5rs1462jpw3" path="res://cenas/jogo/quinoyd_crianca_brincando.gd" id="30_fblmo"]
 [ext_resource type="Script" uid="uid://d2nh5gvcmah1h" path="res://cenas/jogo/nave.gd" id="31_qkbjd"]
 [ext_resource type="PackedScene" uid="uid://eapo0u5is86q" path="res://cenas/interecao/area_interacao.tscn" id="32_62s3s"]
 [ext_resource type="Texture2D" uid="uid://ccjryx4hfwtk4" path="res://assets/sprites/Planeta1/PuzleArpa/Passaro.png" id="37_dc18w"]
@@ -42,25 +51,491 @@
 [ext_resource type="Script" uid="uid://ccdfdi5trm7eq" path="res://cenas/jogo/arpa.gd" id="39_11lh1"]
 [ext_resource type="Script" uid="uid://c1cofybih0bu" path="res://cenas/jogo/arpa_grande.gd" id="40_v6h53"]
 [ext_resource type="AudioStream" uid="uid://e3udx80jhhc0" path="res://assets/sonoro/sfx/Arpa/hitjam-harp-2026-12-14-0313.wav" id="41_11lh1"]
+[ext_resource type="AudioStream" uid="uid://cfc2dw2m2q55h" path="res://assets/sonoro/sfx/explosao/ElevenLabs_Explosão_alta.mp3" id="43_3urpu"]
+[ext_resource type="AudioStream" uid="uid://bapn154ykjeci" path="res://assets/sonoro/sfx/explosao/calango_fx_official-queda-do-satelite-402171.mp3" id="43_5x15o"]
+[ext_resource type="FontFile" uid="uid://dsn0sg2somd7d" path="res://assets/fontes/PixelifySans-Regular.ttf" id="50_aj1g8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xacd2"]
+atlas = ExtResource("3_faqbu")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62sqk"]
+atlas = ExtResource("3_faqbu")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fblmo"]
+atlas = ExtResource("3_faqbu")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aj1g8"]
+atlas = ExtResource("3_faqbu")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2rxn"]
+atlas = ExtResource("3_faqbu")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3flmv"]
+atlas = ExtResource("3_faqbu")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5x15o"]
+atlas = ExtResource("3_faqbu")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k41lo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xacd2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62sqk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fblmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aj1g8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2rxn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3flmv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5x15o")
+}],
+"loop": 1,
+"name": &"voando",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_am0fo"]
+radius = 24.020824
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fblmo"]
+_data = {
+&"passaros voando": ExtResource("4_xacd2"),
+&"passarosDec": ExtResource("5_62sqk")
+}
+
+[sub_resource type="Animation" id="Animation_ncxux"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Quinoyd2:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Quinoyd2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(885, -37.00003)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Quinoyd2:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.84854305]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(937, 168)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:flip_h")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.1948905]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Quinoyd:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(634.99994, -297)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../Quinoyd:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.90598714]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../Quinoyd:flip_h")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../quinoyds/QuinoydCriancaBrincando:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(996, 606)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../quinoyds/QuinoydCriancaBrincando:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.8221238]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../quinoyds/QuinoydCriancaBrincando:flip_h")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../passaros_cutscnes/passaroCut:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(26.999985, 1409)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../passaros_cutscnes/passaroCut:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.0455995]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../passaros_cutscnes/passaroCut:animation")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../passaros_cutscnes/passaroCut2:animation")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../passaros_cutscnes/passaroCut2:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(47.000015, 1407.0001)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../passaros_cutscnes/passaroCut2:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.19198638]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../passaros_cutscnes/passaroCut2:flip_v")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("../passaros_cutscnes/passaroCut:flip_h")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../passaros_cutscnes/passaroCut2:flip_h")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_1ouv5"]
+resource_name = "animacaoMundo"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Quinoyd2:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.01),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Quinoyd2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(885, -37.00003), Vector2(835, 9), Vector2(885, -37.00003)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Quinoyd2:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.24, 0.48, 0.7266667, 0.96666664, 1.2066667, 1.48, 1.72, 1.96, 2.16, 2.4, 2.64, 2.83, 3.07, 3.31, 3.49, 3.73, 3.97),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.84854305, 1.1379547, 0.555014702134197, 0.84854305, 1.1379547, 0.555014702134197, 0.84854305, 1.1379547, 0.555014702134197, 0.84854305, 1.1379547, 0.555014702134197, 0.84854305, 1.1379547, 0.555014702134197, 0.84854305, 1.1379547, 0.555014702134197]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.01, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(937, 168), Vector2(884.00006, 32), Vector2(937, 168)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:flip_h")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.01),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.23907821, 0.48225564, 0.7233835, 0.9624617, 1.2056391, 1.4759946, 1.7150728, 1.9582503, 2.1628435, 2.4019217, 2.6450992, 2.8277717, 3.06685, 3.3100274, 3.485393, 3.7244713, 3.9676487),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.1948905, 1.3875368, 0.90582585, 1.1948905, 1.3875368, 0.90582585, 1.1948905, 1.3875368, 0.90582585, 1.1948905, 1.3875368, 0.90582585, 1.1948905, 1.3875368, 0.90582585, 1.1948905, 1.3875368, 0.90582585]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Quinoyd:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.0093985, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(634.99994, -297), Vector2(419.00003, -80), Vector2(634.99994, -297)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../Quinoyd:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.23382092, 0.48956254, 0.7233835, 0.9572044, 1.212946, 1.4759946, 1.7098155, 1.9655571, 2.1552637, 2.3890846, 2.6448262, 2.8316991, 3.06552, 3.3212616, 3.4801443, 3.7139652, 3.9697068),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.90598714, 1.0629056, 0.38920844, 0.90598714, 1.0629056, 0.38920844, 0.90598714, 1.0629056, 0.38920844, 0.90598714, 1.0629056, 0.38920844, 0.90598714, 1.0629056, 0.38920844, 0.90598714, 1.0629056, 0.38920844]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../Quinoyd:flip_h")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.0093985),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ij4du"]
+_data = {
+&"RESET": SubResource("Animation_ncxux"),
+&"animacaoMundo": SubResource("Animation_1ouv5")
+}
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_pi0el"]
 polygon = PackedVector2Array(-901, 833, -887, 863, -868, 895, -847, 930, -817, 976, -799, 998, -776, 1029, -755, 1054, -731, 1080, -715, 1098, -692, 1075, -892, 822)
 
 [sub_resource type="Resource" id="Resource_nvye3"]
 script = ExtResource("12_e1ykf")
-texto = "E ai seu Merdinha"
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "muito obrigado."
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
-[sub_resource type="Resource" id="Resource_y87pw"]
+[sub_resource type="Resource" id="Resource_jei5k"]
 script = ExtResource("12_e1ykf")
-texto = "Vai catar Coquinho"
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "Meu avô dizia que tuberculos, gostavam de verde"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_6v0tq"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "ele era maluco"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_hab8p"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "ha ha ha ha ha"
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
 [sub_resource type="Resource" id="Resource_tahgd"]
 script = ExtResource("12_e1ykf")
 imagem_falante = ExtResource("18_lkiiq")
 qtd_frames_falante = 6
-texto = "Bem meu Jovem, vejo que você realmente tem um grende coração"
+texto = "Bem meu Jovem, vejo que você realmente tem um grande coração"
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
 [sub_resource type="Resource" id="Resource_h6lo6"]
@@ -74,14 +549,14 @@ metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 script = ExtResource("12_e1ykf")
 imagem_falante = ExtResource("18_lkiiq")
 qtd_frames_falante = 6
-texto = "Mas como Forma de agredecimento gostaria de lhe o ferecer isso."
+texto = "Mas, como forma de agradecimento, gostaria de lhe ferecer isso."
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
 [sub_resource type="Resource" id="Resource_lh1bt"]
 script = ExtResource("12_e1ykf")
 imagem_falante = ExtResource("18_lkiiq")
 qtd_frames_falante = 6
-texto = "Não sei bem oque é, mas acredito que possa te ajudar!"
+texto = "Não sei bem o que é, mas acredito que possa te ajudar!"
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
 [sub_resource type="Resource" id="Resource_5vhui"]
@@ -98,14 +573,87 @@ nome_funcao = "adicionar_item"
 parametros_funcao = ["res://resources/pontecilizador_motor_interstellar.tres"]
 metadata/_custom_type_script = "uid://uaam2kd3rb80"
 
+[sub_resource type="Resource" id="Resource_dtwgm"]
+script = ExtResource("12_e1ykf")
+texto = "você recebeu um [rainbow freq=0.5 sat=0.8 val=1.0] capacitor de motor interstellar![/rainbow]"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
 [sub_resource type="Resource" id="Resource_yntwl"]
 script = ExtResource("20_lkiiq")
 item_necessario = ExtResource("19_y87pw")
-dialogo_se_possuir = Array[ExtResource("7_ahwvi")]([SubResource("Resource_tahgd"), SubResource("Resource_h6lo6"), SubResource("Resource_202dt"), SubResource("Resource_lh1bt"), SubResource("Resource_5vhui"), SubResource("Resource_au65a")])
-dialogo_se_nao_possuir = Array[ExtResource("7_ahwvi")]([SubResource("Resource_nvye3"), SubResource("Resource_y87pw")])
+dialogo_se_possuir = Array[ExtResource("7_ahwvi")]([SubResource("Resource_tahgd"), SubResource("Resource_h6lo6"), SubResource("Resource_202dt"), SubResource("Resource_lh1bt"), SubResource("Resource_5vhui"), SubResource("Resource_au65a"), SubResource("Resource_dtwgm")])
+dialogo_se_nao_possuir = Array[ExtResource("7_ahwvi")]([SubResource("Resource_nvye3"), SubResource("Resource_jei5k"), SubResource("Resource_6v0tq"), SubResource("Resource_hab8p")])
 metadata/_custom_type_script = "uid://d4edsf62wupw8"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k41lo"]
+
+[sub_resource type="Resource" id="Resource_sb2bg"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "Olá meu jo o o vem"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_xuxg0"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "eu sou o ancião dessa aldeia"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_jy3bf"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "Bem, há dois meses teve uma terrível ventania e eu perdia minha última fruta, tubérculo."
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_e2ni1"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "com um pequeno pedaço de sua casca consigo alimentar todos os Quinoyds por anos. "
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_x7uw3"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "o problema é que a muitos sóis não vejo uma nova fruta"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_wcw1i"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "Mas a a a profecia diz que um viajante estelar chegaria aqui e conseguiria a fruta   "
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_5x15o"]
+script = ExtResource("8_l7l8e")
+nome_autoload = "Gerenciador_Inventario"
+nome_funcao = "adicionar_item"
+parametros_funcao = ["res://resources/semente_arvore_tuberculo.tres"]
+metadata/_custom_type_script = "uid://uaam2kd3rb80"
+
+[sub_resource type="Resource" id="Resource_dsdeo"]
+script = ExtResource("27_3flmv")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "Você poderia nos ajudar?"
+texto_escolha = Array[String](["Claro!"])
+chamada_funcoes_escolha = Array[ExtResource("8_l7l8e")]([SubResource("Resource_5x15o")])
+metadata/_custom_type_script = "uid://cw4wljefn5n1m"
+
+[sub_resource type="Resource" id="Resource_3urpu"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("18_lkiiq")
+qtd_frames_falante = 6
+texto = "isso é tudo que sobrou, só duas sementes de tubérculo."
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_urt3e"]
+radius = 25.129108
 
 [sub_resource type="Animation" id="Animation_pitpt"]
 length = 0.001
@@ -174,40 +722,108 @@ _data = {
 [sub_resource type="Resource" id="Resource_ocy8p"]
 script = ExtResource("12_e1ykf")
 imagem_falante = ExtResource("11_qabof")
-texto = "cara, eu sou o quinoyd antigo"
+texto = "Quem é você ?"
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
 [sub_resource type="Resource" id="Resource_a0ts5"]
 script = ExtResource("12_e1ykf")
 imagem_falante = ExtResource("11_qabof")
-texto = "Aqui tome a [wave amp=50.0 freq=5.0 connected=1][rainbow freq=1.0 sat=0.8 val=0.8]semente tubérculo.[/rainbow][/wave]"
+texto = "Nós somos Quinoyds, é fazemos coisas de Quinoyds "
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
-[sub_resource type="Resource" id="Resource_asx2g"]
-script = ExtResource("8_l7l8e")
-nome_autoload = "Gerenciador_Inventario"
-nome_funcao = "adicionar_item"
-parametros_funcao = ["res://resources/semente_arvore_tuberculo.tres"]
-metadata/_custom_type_script = "uid://uaam2kd3rb80"
+[sub_resource type="Resource" id="Resource_aj1g8"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("29_b2rxn")
+qtd_frames_falante = 4
+texto = "Bem você precisa falar com o ancião."
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="Resource" id="Resource_b2rxn"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("29_b2rxn")
+qtd_frames_falante = 4
+texto = "eu gostar de pedras"
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fu62x"]
-radius = 277.15
+radius = 38.021725
 
 [sub_resource type="Resource" id="Resource_d58d7"]
 script = ExtResource("12_e1ykf")
 imagem_falante = ExtResource("13_acw65")
-texto = "Me de esta semente, ser estranho"
+texto = "Oi estanho"
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
-[sub_resource type="Resource" id="Resource_1tpdm"]
-script = ExtResource("8_l7l8e")
-nome_autoload = "Gerenciador_Inventario"
-nome_funcao = "retirar_item"
-parametros_funcao = ["res://resources/semente_arvore_tuberculo.tres", false]
-metadata/_custom_type_script = "uid://uaam2kd3rb80"
+[sub_resource type="Resource" id="Resource_ampbg"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("13_acw65")
+texto = "você devia falar com com o ancião."
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4ptcv"]
 radius = 21.023796
+
+[sub_resource type="Animation" id="Animation_62sqk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.6301376]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(982, 614.00006)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b2rxn"]
+_data = {
+&"RESET": SubResource("Animation_62sqk")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aj1g8"]
+_data = {
+&"QuinoydsBrincando": ExtResource("30_62sqk")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_br8a5"]
+radius = 16.03169
+
+[sub_resource type="Resource" id="Resource_pytih"]
+script = ExtResource("12_e1ykf")
+imagem_falante = ExtResource("11_qabof")
+texto = "SAI DA FRENTE!!!"
+velocidade_texto = 27.6
+metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pytih"]
+radius = 14.5983515
 
 [sub_resource type="Animation" id="Animation_v6h53"]
 resource_name = "PassarosResolvidos"
@@ -260,10 +876,58 @@ tracks/3/keys = {
 "update": 1,
 "values": [&"Cantando", &"Voando"]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PuzlePassaros/Quinoyd2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.6400001, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(859, 946), Vector2(859, 946), Vector2(926, 812)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PuzlePassaros/Quinoyd2:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.6400001, 1.7333333, 1.8800004, 2.01, 2.1333334, 2.2333333, 2.3333335, 2.3868537, 2.486854),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.0694842, 2.0694842, 2.3596852, 1.8779743, 2.3596852, 1.8779743, 2.3596852, 1.8779743, 2.3596852, 1.8779743]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PuzlePassaros/arpa:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2.490641, 2.647319),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(920, 803), Vector2(920, 803), Vector2(924, 805)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PuzlePassaros/arpa:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2.490641, 2.647319, 2.7607756),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 3.0822515]
+}
 
 [sub_resource type="Animation" id="Animation_7joah"]
 resource_name = "QuedaInicial"
-length = 5.233333
+length = 7.4333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -331,10 +995,10 @@ tracks/5/path = NodePath("Camera2DAnimacao:zoom")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 3.42, 5.233333),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 3.42, 5.233333, 5.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1)]
+"values": [Vector2(0.6, 0.6), Vector2(0.6, 0.6), Vector2(1, 1), Vector2(2, 2)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -343,10 +1007,10 @@ tracks/6/path = NodePath("Camera2DAnimacao:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 3.42, 5.233333),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 3.42, 5.233333, 5.48, 6.43, 6.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-2048, -230), Vector2(-2048, -230), Vector2(-882, -193)]
+"values": [Vector2(-2048, -230), Vector2(-2048, -230), Vector2(-882, -193), Vector2(-653.99994, -270), Vector2(-635, -444), Vector2(-595, -423)]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
@@ -355,7 +1019,7 @@ tracks/7/path = NodePath("Player:visible")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 5.233333),
+"times": PackedFloat32Array(0, 5.4666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -371,6 +1035,78 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 0, 125.663704), Vector3(125.663704, -0.4956735, 3.1415927)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Player:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(5.45, 5.8333335, 6, 6.1666665, 6.8333335, 7.4333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-659, -272), Vector2(-602, -328), Vector2(-602, -328), Vector2(-621, -306), Vector2(-636, -439), Vector2(-595.00006, -424)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Player:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(5.4333334, 5.5666666, 5.866667, 6.2, 7.4333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.6736971, 0.8115781, 0.8115781, -0.7627088831215219, 62.83185307179586]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("AnimationPlayer/CalangoFxOfficialQuedaDoSatelite402171:playing")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 3.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("AnimationPlayer/CalangoFxOfficialQuedaDoSatelite402171:volume_db")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(4.9666667, 5.4666667, 6.766667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-44.522, 24.0, -44.522]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("AnimationPlayer/ElevenLabsExplosãoAlta:playing")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 4.94),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("AnimationPlayer/ElevenLabsExplosãoAlta:volume_db")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-51.75]
 }
 
 [sub_resource type="Animation" id="Animation_62s3s"]
@@ -579,6 +1315,102 @@ tracks/16/keys = {
 "update": 1,
 "values": [&"Cantando"]
 }
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("PuzlePassaros/Quinoyd2:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(859, 946)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("PuzlePassaros/Quinoyd2:rotation")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0694842]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("PuzlePassaros/arpa:position")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(920, 803)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("PuzlePassaros/arpa:rotation")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("AnimationPlayer/CalangoFxOfficialQuedaDoSatelite402171:playing")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("AnimationPlayer/CalangoFxOfficialQuedaDoSatelite402171:volume_db")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("AnimationPlayer/ElevenLabsExplosãoAlta:playing")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("AnimationPlayer/ElevenLabsExplosãoAlta:volume_db")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_y87pw"]
 resource_name = "Saida"
@@ -767,10 +1599,10 @@ imagem_falante = ExtResource("11_qabof")
 texto = "MUITO OBRIGADO"
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
-[sub_resource type="Resource" id="Resource_pytih"]
+[sub_resource type="Resource" id="Resource_3flmv"]
 script = ExtResource("12_e1ykf")
 imagem_falante = ExtResource("11_qabof")
-texto = "mas aqueles pasáros são uns amores"
+texto = "mas aqueles pássaros  são uns amores"
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
 [sub_resource type="Resource" id="Resource_urt3e"]
@@ -804,7 +1636,7 @@ metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 [sub_resource type="Resource" id="Resource_0usb0"]
 script = ExtResource("12_e1ykf")
 imagem_falante = ExtResource("11_qabof")
-texto = "eu vim visitar meus amigos passáros, mas acabei deixando minha arpa cair."
+texto = "eu vim visitar meus amigos pássaros, mas acabei deixando minha harpa cair."
 metadata/_custom_type_script = "uid://dfje3vb4ru0hm"
 
 [sub_resource type="Resource" id="Resource_v6h53"]
@@ -827,6 +1659,40 @@ radius = 30.0
 
 [node name="main" type="Node2D" unique_id=522489995]
 script = ExtResource("1_g1ftk")
+
+[node name="passaros_cutscnes" type="Node2D" parent="." unique_id=686303694]
+script = ExtResource("2_j2o2p")
+
+[node name="passaroCut" type="AnimatedSprite2D" parent="passaros_cutscnes" unique_id=358911507]
+position = Vector2(26.999985, 1409)
+rotation = 3.0455995
+sprite_frames = SubResource("SpriteFrames_k41lo")
+autoplay = "default"
+frame_progress = 0.054045156
+
+[node name="passaroCut2" type="AnimatedSprite2D" parent="passaros_cutscnes" unique_id=733096146]
+position = Vector2(47.000015, 1407.0001)
+rotation = -0.19198638
+sprite_frames = SubResource("SpriteFrames_k41lo")
+autoplay = "default"
+frame_progress = 0.054045156
+flip_h = true
+flip_v = true
+
+[node name="Area2D" type="Area2D" parent="passaros_cutscnes" unique_id=403329707]
+position = Vector2(37, 1405)
+scale = Vector2(0.9200012, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="passaros_cutscnes/Area2D" unique_id=1899218499]
+scale = Vector2(1, 5.44)
+shape = SubResource("CircleShape2D_am0fo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="passaros_cutscnes" unique_id=575234200]
+libraries/Passaro = SubResource("AnimationLibrary_fblmo")
+
+[node name="mundo" type="AnimationPlayer" parent="." unique_id=1846447941]
+root_node = NodePath("../Quinoyd3")
+libraries/ = SubResource("AnimationLibrary_ij4du")
 
 [node name="quinoyd" parent="." unique_id=1744073481 instance=ExtResource("21_xnaut")]
 position = Vector2(349, -194)
@@ -862,7 +1728,7 @@ color = Color(0.7543648, 0.6334469, 0.7568533, 1)
 [node name="luzes" type="Node" parent="." unique_id=614318273]
 
 [node name="luz_ambiente" type="PointLight2D" parent="luzes" unique_id=1799286594]
-position = Vector2(1.0000153, 401.00003)
+position = Vector2(-25, 415.00003)
 rotation = -0.005727444
 scale = Vector2(17.869627, 17.869627)
 color = Color(0.8117647, 0.5686275, 0.22352941, 1)
@@ -877,6 +1743,117 @@ texture = ExtResource("21_cdns1")
 
 [node name="colisao_luz_caverna" type="LightOccluder2D" parent="luzes" unique_id=568977251]
 occluder = SubResource("OccluderPolygon2D_pi0el")
+
+[node name="pedras" type="Node2D" parent="." unique_id=622489325]
+position = Vector2(125, -14)
+
+[node name="pedra" type="Sprite2D" parent="pedras" unique_id=1948858379]
+z_index = 9
+position = Vector2(480, -379)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 3
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra" unique_id=374240960 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra2" type="Sprite2D" parent="pedras" unique_id=1368948623]
+z_index = 9
+position = Vector2(192, -539)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 4
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra2" unique_id=757478352 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra3" type="Sprite2D" parent="pedras" unique_id=2144066607]
+z_index = 9
+position = Vector2(705, -151)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 3
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra3" unique_id=286337494 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra4" type="Sprite2D" parent="pedras" unique_id=432492729]
+z_index = 9
+position = Vector2(794, 13)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 3
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra4" unique_id=1961047824 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra5" type="Sprite2D" parent="pedras" unique_id=29347702]
+z_index = 9
+position = Vector2(840, 406)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 3
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra5" unique_id=458855985 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra6" type="Sprite2D" parent="pedras" unique_id=927898946]
+z_index = 9
+position = Vector2(852, 592)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 1
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra6" unique_id=798718055 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra7" type="Sprite2D" parent="pedras" unique_id=1152755803]
+z_index = 9
+position = Vector2(645, 974)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 4
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra7" unique_id=888416210 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra8" type="Sprite2D" parent="pedras" unique_id=1297669519]
+z_index = 9
+position = Vector2(840, 652)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 4
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra8" unique_id=1761834028 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra9" type="Sprite2D" parent="pedras" unique_id=857150830]
+z_index = 9
+position = Vector2(571, 1084)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 4
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra9" unique_id=892117592 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra10" type="Sprite2D" parent="pedras" unique_id=234556372]
+z_index = 9
+position = Vector2(412, 1240)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 2
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra10" unique_id=1995445885 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra11" type="Sprite2D" parent="pedras" unique_id=1761230510]
+z_index = 9
+position = Vector2(220, 1351)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 4
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra11" unique_id=1826219160 instance=ExtResource("30_1ihq3")]
+
+[node name="pedra12" type="Sprite2D" parent="pedras" unique_id=311912939]
+z_index = 9
+position = Vector2(62, 1341)
+texture = ExtResource("8_1ouv5")
+hframes = 5
+frame = 4
+
+[node name="GravityRotationComponentObjects" parent="pedras/pedra12" unique_id=1198361254 instance=ExtResource("30_1ihq3")]
 
 [node name="caverna" parent="." unique_id=1780107482 instance=ExtResource("2_x1j5q")]
 position = Vector2(-852, 1081)
@@ -989,7 +1966,6 @@ z_index = 2
 position = Vector2(1013, 352)
 scale = Vector2(1.1170837, 1.1170837)
 texture = ExtResource("22_7joah")
-flip_h = true
 
 [node name="GravityRotationComponentObjects" parent="quinoyds/Quinoyd_anciao" unique_id=1578293205 instance=ExtResource("30_1ihq3")]
 scale = Vector2(1.88, 1.88)
@@ -997,7 +1973,7 @@ velocidade_giro = 10.0
 offset_angulo_graus = -90.0
 
 [node name="area_dialogo" parent="quinoyds/Quinoyd_anciao" unique_id=451912011 instance=ExtResource("6_pitpt")]
-position = Vector2(9.847059, 1.7903757)
+position = Vector2(10.742248, 1.7903757)
 scale = Vector2(1.8799999, 1.8799999)
 ativar_instantaneamente = false
 ativar_one_shot = false
@@ -1006,6 +1982,12 @@ dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_yntwl")])
 [node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/Quinoyd_anciao/area_dialogo" unique_id=1880279965]
 position = Vector2(-4.7616386, 0)
 shape = SubResource("CircleShape2D_k41lo")
+
+[node name="area_dialogo2" parent="quinoyds/Quinoyd_anciao" unique_id=843434367 instance=ExtResource("6_pitpt")]
+dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_sb2bg"), SubResource("Resource_xuxg0"), SubResource("Resource_jy3bf"), SubResource("Resource_e2ni1"), SubResource("Resource_x7uw3"), SubResource("Resource_wcw1i"), SubResource("Resource_dsdeo"), SubResource("Resource_3urpu")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/Quinoyd_anciao/area_dialogo2" unique_id=463149527]
+shape = SubResource("CircleShape2D_urt3e")
 
 [node name="perto_aterrisagem" type="Node2D" parent="quinoyds" unique_id=1187983488]
 
@@ -1017,19 +1999,18 @@ texture = ExtResource("5_h2r2o")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="quinoyds/perto_aterrisagem/quinoyd_antigo" unique_id=1965227920]
 libraries/ = SubResource("AnimationLibrary_5f6nu")
 
-[node name="GravityRotationComponentObjects" parent="quinoyds/perto_aterrisagem/quinoyd_antigo" unique_id=374240960 instance=ExtResource("30_1ihq3")]
+[node name="GravityRotationComponentObjects" parent="quinoyds/perto_aterrisagem/quinoyd_antigo" unique_id=1986538938 instance=ExtResource("30_1ihq3")]
 velocidade_giro = 10.0
 offset_angulo_graus = -90.0
 
 [node name="area_dialogo" parent="quinoyds/perto_aterrisagem" unique_id=1334098430 instance=ExtResource("6_pitpt")]
 position = Vector2(2275, 582)
 scale = Vector2(0.99999994, 0.99999994)
-dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_ocy8p"), SubResource("Resource_a0ts5"), SubResource("Resource_asx2g")])
+dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_ocy8p"), SubResource("Resource_a0ts5"), SubResource("Resource_aj1g8"), SubResource("Resource_b2rxn")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/perto_aterrisagem/area_dialogo" unique_id=85451978]
 position = Vector2(-1611.0002, -951.00006)
-rotation = 2.4836035
-scale = Vector2(0.07086741, 0.07704576)
+scale = Vector2(0.48996007, 3.5569303)
 shape = SubResource("CircleShape2D_fu62x")
 debug_color = Color(0.7791123, 0.42960393, 0.24263477, 0.41960785)
 
@@ -1045,14 +2026,44 @@ offset_angulo_graus = -90.0
 [node name="AnimationPlayer" type="AnimationPlayer" parent="quinoyds/perto_aterrisagem/quinoyd_antigo2" unique_id=457360064]
 libraries/ = SubResource("AnimationLibrary_5f6nu")
 
-[node name="area_dialogo2" parent="quinoyds/perto_aterrisagem" unique_id=843434367 instance=ExtResource("6_pitpt")]
-position = Vector2(1260, 316)
-dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_d58d7"), SubResource("Resource_1tpdm")])
+[node name="area_dialogo2" parent="quinoyds/perto_aterrisagem" unique_id=1203289226 instance=ExtResource("6_pitpt")]
+position = Vector2(1258, 317)
+ativar_instantaneamente = false
+ativar_one_shot = false
+dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_d58d7"), SubResource("Resource_ampbg")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/perto_aterrisagem/area_dialogo2" unique_id=729318403]
 position = Vector2(-439, -520)
 shape = SubResource("CircleShape2D_4ptcv")
 debug_color = Color(0.90165967, 0.31050876, 0, 0.41960785)
+
+[node name="QuinoydCriancaBrincando" type="Sprite2D" parent="quinoyds" unique_id=435553967]
+z_index = 15
+position = Vector2(982, 614.00006)
+rotation = 1.6301376
+scale = Vector2(1, 0.34886718)
+texture = ExtResource("5_h2r2o")
+script = ExtResource("30_fblmo")
+
+[node name="GravityRotationComponentObjects" parent="quinoyds/QuinoydCriancaBrincando" unique_id=531215735 instance=ExtResource("30_1ihq3")]
+velocidade_giro = 10.0
+offset_angulo_graus = -90.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="quinoyds/QuinoydCriancaBrincando" unique_id=1419055339]
+libraries/ = SubResource("AnimationLibrary_b2rxn")
+libraries/quinoydcrianca = SubResource("AnimationLibrary_aj1g8")
+
+[node name="Area2D" type="Area2D" parent="quinoyds/QuinoydCriancaBrincando" unique_id=1194650577]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/QuinoydCriancaBrincando/Area2D" unique_id=900864041]
+shape = SubResource("CircleShape2D_br8a5")
+
+[node name="area_dialogo" parent="quinoyds/QuinoydCriancaBrincando" unique_id=383476322 instance=ExtResource("6_pitpt")]
+ativar_one_shot = false
+dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_pytih")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="quinoyds/QuinoydCriancaBrincando/area_dialogo" unique_id=1209310500]
+shape = SubResource("CircleShape2D_pytih")
 
 [node name="Casa1" parent="." unique_id=2038346081 instance=ExtResource("15_qabof")]
 visible = false
@@ -1131,12 +2142,16 @@ z_as_relative = false
 
 [node name="arvore13" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1155247627]
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore13" unique_id=1257603756 instance=ExtResource("30_1ihq3")]
+
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore13" unique_id=1509212497]
 position = Vector2(581.99994, -453.99997)
 rotation = 0.6614798
 texture = ExtResource("16_ysqms")
 
 [node name="arvore15" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1794766444]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore15" unique_id=455628683 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore15" unique_id=958645356]
 position = Vector2(321, 1397.9999)
@@ -1145,6 +2160,8 @@ texture = ExtResource("16_ysqms")
 
 [node name="arvore16" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1740275552]
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore16" unique_id=783061783 instance=ExtResource("30_1ihq3")]
+
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore16" unique_id=1885278546]
 position = Vector2(686.00006, 1160)
 rotation = -3.8649144
@@ -1152,12 +2169,16 @@ texture = ExtResource("16_ysqms")
 
 [node name="arvore17" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=22341418]
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore17" unique_id=421545283 instance=ExtResource("30_1ihq3")]
+
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore17" unique_id=267244144]
 position = Vector2(589.00006, 1239.0001)
 rotation = 2.5367389
 texture = ExtResource("16_ysqms")
 
 [node name="arvore18" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1014628515]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore18" unique_id=512178346 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore18" unique_id=62345375]
 position = Vector2(447.99994, 1323.9999)
@@ -1171,6 +2192,8 @@ position = Vector2(399.9999, 1361.0001)
 rotation = 2.9009326
 texture = ExtResource("16_0ys5k")
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore19" unique_id=613526321 instance=ExtResource("30_1ihq3")]
+
 [node name="arvore20" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1273757041]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore20" unique_id=63167960]
@@ -1178,7 +2201,13 @@ position = Vector2(237.00003, 1404.0001)
 rotation = 2.9418778
 texture = ExtResource("16_0ys5k")
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore20" unique_id=535928024 instance=ExtResource("30_1ihq3")]
+position = Vector2(237.00003, 1404.0001)
+rotation = 2.9418778
+
 [node name="arvore21" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=928433989]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore21" unique_id=289252550 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore21" unique_id=1993798294]
 position = Vector2(518.99994, 1276)
@@ -1186,6 +2215,8 @@ rotation = 2.5712683
 texture = ExtResource("16_0ys5k")
 
 [node name="arvore22" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=46655571]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore22" unique_id=1399237834 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore22" unique_id=383194105]
 position = Vector2(615, 1206.9999)
@@ -1200,7 +2231,11 @@ position = Vector2(716.99994, 1144.9999)
 rotation = 2.4649806
 texture = ExtResource("16_0ys5k")
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore23" unique_id=400014476 instance=ExtResource("30_1ihq3")]
+
 [node name="arvore24" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=111272166]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore24" unique_id=253143812 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore24" unique_id=1740040386]
 position = Vector2(761.00006, 1066)
@@ -1209,6 +2244,8 @@ scale = Vector2(1.0020146, 0.9181669)
 texture = ExtResource("16_ysqms")
 
 [node name="arvore12" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=586902238]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore12" unique_id=2029935360 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore12" unique_id=1207268305]
 position = Vector2(521, -502)
@@ -1222,7 +2259,13 @@ position = Vector2(123.99997, -617)
 rotation = 0.16580628
 texture = ExtResource("16_ysqms")
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore11" unique_id=1834915761 instance=ExtResource("30_1ihq3")]
+position = Vector2(123.99997, -617)
+rotation = 0.16580626
+
 [node name="arvore3" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1537670483]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore3" unique_id=1433344369 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore3" unique_id=1260585333]
 position = Vector2(264, -566)
@@ -1235,7 +2278,11 @@ texture = ExtResource("16_0ys5k")
 position = Vector2(94, -652)
 texture = ExtResource("16_ysqms")
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore2" unique_id=247850594 instance=ExtResource("30_1ihq3")]
+
 [node name="arvore1" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1565698391]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore1" unique_id=901916083 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore1" unique_id=1377430523]
 position = Vector2(424, -525)
@@ -1249,6 +2296,8 @@ position = Vector2(197, -622.00006)
 rotation = 0.20594884
 texture = ExtResource("16_ysqms")
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore4" unique_id=1251346657 instance=ExtResource("30_1ihq3")]
+
 [node name="arvore5" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1762682492]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore5" unique_id=2091706910]
@@ -1256,7 +2305,11 @@ position = Vector2(368, -582.99994)
 rotation = 0.37175512
 texture = ExtResource("16_ysqms")
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore5" unique_id=1842802907 instance=ExtResource("30_1ihq3")]
+
 [node name="arvore6" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1532246223]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore6" unique_id=1999977479 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore6" unique_id=137030584]
 position = Vector2(245, -625)
@@ -1264,6 +2317,8 @@ rotation = 0.16580628
 texture = ExtResource("16_0ys5k")
 
 [node name="arvore7" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1618479205]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore7" unique_id=1168865356 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore7" unique_id=2104779087]
 position = Vector2(94, -652)
@@ -1278,6 +2333,8 @@ texture = ExtResource("16_0ys5k")
 
 [node name="arvore9" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=1837652359]
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore9" unique_id=1994476861 instance=ExtResource("30_1ihq3")]
+
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore9" unique_id=478067172]
 position = Vector2(39, -635.00006)
 rotation = -0.0837758
@@ -1285,12 +2342,16 @@ texture = ExtResource("16_ysqms")
 
 [node name="arvore10" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=717165470]
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore10" unique_id=1125208636 instance=ExtResource("30_1ihq3")]
+
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore10" unique_id=861756088]
 position = Vector2(296.99988, -600.99994)
 rotation = 0.16580628
 texture = ExtResource("16_0ys5k")
 
 [node name="arvore14" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=648928369]
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore14" unique_id=1716040191 instance=ExtResource("30_1ihq3")]
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore14" unique_id=762513793]
 position = Vector2(-25, -652)
@@ -1311,14 +2372,18 @@ position = Vector2(1008.0001, 684.00006)
 rotation = 1.7941985
 texture = ExtResource("16_0ys5k")
 
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore26" unique_id=1699649524 instance=ExtResource("30_1ihq3")]
+
 [node name="arvore25" type="StaticBody2D" parent="coisas_na_frente/arvores" unique_id=33038600]
 position = Vector2(-114, -6)
-scale = Vector2(0.9985794, 0.9982974)
+scale = Vector2(0.60565615, 1.0517544)
 
 [node name="Sprite2D" type="Sprite2D" parent="coisas_na_frente/arvores/arvore25" unique_id=416477110]
 position = Vector2(957, 799.99994)
 rotation = 2.1345377
 texture = ExtResource("16_0ys5k")
+
+[node name="GravityRotationComponentObjects" parent="coisas_na_frente/arvores/arvore25" unique_id=748982379 instance=ExtResource("30_1ihq3")]
 
 [node name="arvores_mortas" type="Node2D" parent="coisas_na_frente" unique_id=1026499024]
 
@@ -1404,9 +2469,6 @@ position = Vector2(766.99994, -275)
 rotation = 1.0629056
 scale = Vector2(1.2261153, 1.2261153)
 texture = ExtResource("20_x1j5q")
-
-[node name="quinoyd_novo" parent="." unique_id=203018986 instance=ExtResource("21_xnaut")]
-position = Vector2(-841, -187)
 
 [node name="3Dcoisas" type="Node2D" parent="." unique_id=542814925]
 
@@ -1495,25 +2557,30 @@ light_specular = 1.95
 shadow_enabled = true
 
 [node name="Quinoyd" type="Sprite2D" parent="." unique_id=1819077385]
-position = Vector2(651, -274.99994)
+z_index = 15
+position = Vector2(634.99994, -297)
 rotation = 0.90598714
 texture = ExtResource("5_h2r2o")
+flip_h = true
 
 [node name="GravityRotationComponentObjects" parent="Quinoyd" unique_id=460084668 instance=ExtResource("30_1ihq3")]
 velocidade_giro = 10.0
 offset_angulo_graus = -90.0
 
 [node name="Quinoyd3" type="Sprite2D" parent="." unique_id=565008631]
-position = Vector2(931, 156)
+z_index = 15
+position = Vector2(937, 168)
 rotation = 1.1948905
 texture = ExtResource("5_h2r2o")
+flip_h = true
 
 [node name="GravityRotationComponentObjects" parent="Quinoyd3" unique_id=1192806300 instance=ExtResource("30_1ihq3")]
 velocidade_giro = 10.0
 offset_angulo_graus = -90.0
 
 [node name="Quinoyd2" type="Sprite2D" parent="." unique_id=1257381515]
-position = Vector2(872, -32.99997)
+z_index = 15
+position = Vector2(885, -37.00003)
 rotation = 0.84854305
 texture = ExtResource("5_h2r2o")
 
@@ -1523,6 +2590,12 @@ offset_angulo_graus = -90.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2136262109]
 libraries/ = SubResource("AnimationLibrary_qkbjd")
+
+[node name="ElevenLabsExplosãoAlta" type="AudioStreamPlayer" parent="AnimationPlayer" unique_id=1225971971]
+stream = ExtResource("43_3urpu")
+
+[node name="CalangoFxOfficialQuedaDoSatelite402171" type="AudioStreamPlayer" parent="AnimationPlayer" unique_id=1673840679]
+stream = ExtResource("43_5x15o")
 
 [node name="Camera2DAnimacao" type="Camera2D" parent="." unique_id=1562011559]
 position = Vector2(-2048, -230)
@@ -1596,7 +2669,6 @@ scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_ungyi")
 animation = &"Cantando"
 autoplay = "Cantando"
-frame_progress = 0.53920937
 flip_h = true
 
 [node name="Area2D" type="Area2D" parent="PuzlePassaros/StaticBody2D2" unique_id=880008622]
@@ -1605,7 +2677,6 @@ collision_layer = 255
 collision_mask = 15
 script = ExtResource("38_ncxux")
 som_arpa = ExtResource("41_11lh1")
-inicios_5_ultimos = Array[float]([9.5, 8.33, 11.26])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PuzlePassaros/StaticBody2D2/Area2D" unique_id=461266056]
 position = Vector2(-6.999999, -30)
@@ -1622,13 +2693,14 @@ velocidade_giro = 10.0
 offset_angulo_graus = -90.0
 
 [node name="area_dialogo2" parent="PuzlePassaros/Quinoyd2" unique_id=611410189 instance=ExtResource("6_pitpt")]
-dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_1ouv5"), SubResource("Resource_pytih"), SubResource("Resource_urt3e"), SubResource("Resource_6g5km"), null])
+position = Vector2(0.9565473, 1.7564217)
+dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_1ouv5"), SubResource("Resource_3flmv"), SubResource("Resource_urt3e"), SubResource("Resource_6g5km"), null])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PuzlePassaros/Quinoyd2/area_dialogo2" unique_id=1154787659]
 shape = SubResource("CircleShape2D_0usb0")
 
 [node name="area_dialogo" parent="PuzlePassaros/Quinoyd2" unique_id=622465548 instance=ExtResource("6_pitpt")]
-position = Vector2(-76.18991, -41.630493)
+position = Vector2(-76.18986, -41.630524)
 rotation = 0.016157437
 scale = Vector2(0.99999994, 0.99999994)
 dialogo = Array[ExtResource("7_ahwvi")]([SubResource("Resource_am0fo"), SubResource("Resource_pfd1l"), SubResource("Resource_0usb0"), SubResource("Resource_v6h53"), SubResource("Resource_ij4du")])
@@ -1661,10 +2733,9 @@ scale = Vector2(0.9999999, 0.9999999)
 sprite_frames = SubResource("SpriteFrames_ungyi")
 animation = &"Cantando"
 autoplay = "Cantando"
-frame_progress = 0.53920937
 
 [node name="arpa" type="StaticBody2D" parent="PuzlePassaros" unique_id=460429182]
-position = Vector2(918, 802)
+position = Vector2(920, 803)
 script = ExtResource("39_11lh1")
 
 [node name="spr_arpa" type="Sprite2D" parent="PuzlePassaros/arpa" unique_id=911258009]
@@ -1697,6 +2768,7 @@ som_arpa = ExtResource("41_11lh1")
 inicios_5_ultimos = Array[float]([7.42, 8.3, 9.5, 10.41, 11.28])
 
 [node name="5" type="Button" parent="PuzlePassaros/arpa/CanvasLayer/arpa_grande" unique_id=17494462]
+z_index = -3
 offset_left = 29.232193
 offset_top = -38.379677
 offset_right = 37.232193
@@ -1704,6 +2776,7 @@ offset_bottom = -30.379677
 scale = Vector2(-0.75853, 10.212608)
 
 [node name="4" type="Button" parent="PuzlePassaros/arpa/CanvasLayer/arpa_grande" unique_id=1857739328]
+z_index = -3
 offset_left = 13.920105
 offset_top = -37.981956
 offset_right = 21.920105
@@ -1711,6 +2784,7 @@ offset_bottom = -29.981956
 scale = Vector2(-0.75853, 10.212608)
 
 [node name="3" type="Button" parent="PuzlePassaros/arpa/CanvasLayer/arpa_grande" unique_id=405289674]
+z_index = -3
 offset_left = 1.1931458
 offset_top = -37.783104
 offset_right = 9.193146
@@ -1718,6 +2792,7 @@ offset_bottom = -29.783104
 scale = Vector2(-0.75853, 10.212608)
 
 [node name="2" type="Button" parent="PuzlePassaros/arpa/CanvasLayer/arpa_grande" unique_id=1486750996]
+z_index = -3
 offset_left = -10.738359
 offset_top = -36.788807
 offset_right = -2.7383595
@@ -1725,8 +2800,28 @@ offset_bottom = -28.788807
 scale = Vector2(-0.75853, 10.212608)
 
 [node name="1" type="Button" parent="PuzlePassaros/arpa/CanvasLayer/arpa_grande" unique_id=1422511337]
+z_index = -3
 offset_left = -25.453886
 offset_top = -36.788815
 offset_right = -17.453886
 offset_bottom = -28.788815
 scale = Vector2(-0.75853, 10.212608)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=164616472]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=2045692952]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 20.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("50_aj1g8")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="body_entered" from="passaros_cutscnes/Area2D" to="passaros_cutscnes" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="passaros_cutscnes/Area2D" to="passaros_cutscnes" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="quinoyds/QuinoydCriancaBrincando/Area2D" to="quinoyds/QuinoydCriancaBrincando" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="quinoyds/QuinoydCriancaBrincando/Area2D" to="quinoyds/QuinoydCriancaBrincando" method="_on_area_2d_body_exited"]

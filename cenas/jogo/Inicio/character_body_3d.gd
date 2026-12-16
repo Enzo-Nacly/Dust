@@ -4,6 +4,7 @@ extends CharacterBody3D
 @onready var cutscenes: AnimationPlayer = $"../AnimationPlayer"
 @onready var NaviCuts: Node3D = $"../NaveNovaCutscene"
 @onready var camera: Camera3D = $Camera3D
+@onready var som_explosao: AudioStreamPlayer = $"../../../ElevenLabsExplosãoAlta"
 
 var SPEED: float = 5.0
 var distancia_inicial: Vector3
@@ -53,8 +54,9 @@ func _physics_process(delta: float) -> void:
 			ultimo_meteoro = objeto
 			batidas += 1
 			print("Bateu! Total: ", batidas)
-			
-			if batidas >= 10:
+			if som_explosao:
+				som_explosao.play()
+			if batidas >= 4:
 				morrendo = true
 				iniciar_morte()
 				break

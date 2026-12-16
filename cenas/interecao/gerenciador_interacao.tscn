@@ -69,6 +69,7 @@ _data = {
 }
 
 [node name="InteractionManager" type="Node2D" unique_id=954890886]
+light_mask = 1048575
 script = ExtResource("1_0v2vh")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=167492383]
@@ -94,6 +95,9 @@ vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1957185438]
 libraries/ = SubResource("AnimationLibrary_hhxff")
+
+[node name="PointLight2D" type="PointLight2D" parent="AnimationPlayer" unique_id=634107641]
+energy = 12.75
 
 [node name="Sprite2D" type="Sprite2D" parent="AnimationPlayer" unique_id=1835762489]
 texture = ExtResource("3_raa8v")

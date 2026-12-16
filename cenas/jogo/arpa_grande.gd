@@ -1,7 +1,7 @@
 extends Sprite2D
 
 signal acertou_senha
-
+var acertou = false
 const SENHA_CORRETA: String = "325"
 
 # Arraste o arquivo "hitjam-harp-2026-12-14-0313.wav" aqui no Inspector!
@@ -51,11 +51,14 @@ func tocar_nota_arpa(numero_botao: int) -> void:
 		audio_player.stop()
 
 func verificar_senha() -> void:
-	if sequencia_digitada.contains(SENHA_CORRETA):
-		print("Senha Correta!")
+	if acertou == true:
+		return
 		
+	if sequencia_digitada.contains(SENHA_CORRETA):
+		acertou = true
+		print("Senha Correta!")
 		sequencia_digitada = ""
-		visible = false 
+		visible = false
 		Gerenciador_Jogo.out_dialog.emit()
 		cutscenes.play("PassarosResolvidos")
 		acertou_senha.emit()

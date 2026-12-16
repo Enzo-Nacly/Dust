@@ -1,0 +1,42 @@
+[gd_resource type="Animation" format=3 uid="uid://y2pklrac38v4"]
+
+[resource]
+resource_name = "QuinoydsBrincando"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0052235946, 0.09166667, 0.17288615, 0.24852383, 0.3349669, 0.3997992, 0.48624226, 0.56188, 0.64832306, 0.7291707, 0.81561375, 0.88544714, 0.9812765, 1.0427196, 1.1260529, 1.2072724, 1.28291, 1.369353, 1.4341854, 1.5206285, 1.5962662, 1.6764328, 1.7635568, 1.85, 1.9135568, 2.0043988, 2.0584257, 2.139645, 2.215283, 2.3017259, 2.366558, 2.4530013, 2.528639, 2.615082, 2.6959295, 2.7823727, 2.8522062, 2.9480355, 3.0094786, 3.0928118, 3.1740313, 3.249669, 3.336112, 3.4009442, 3.4873874, 3.563025, 3.6431918, 3.7303157, 3.816759, 3.8803158, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.6301376, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.6301376, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.5341444, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.6301376, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.2723451, 1.9163715, 1.6301376]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.0043988, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(982, 614.00006), Vector2(1005.99994, 433), Vector2(982, 614.00006)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.998996),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
